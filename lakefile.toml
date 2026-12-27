@@ -1,0 +1,29 @@
+name = "mipstar-finite-modules"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["FiniteModules", "Statements"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "Statements"
+
+[[lean_lib]]
+name = "FiniteModules"
+globs = ["FiniteModules.+"]
+
+[[lean_lib]]
+name = "Support"
+globs = ["Support.+"]
+
+[[lean_lib]]
+name = "Internality"
+globs = ["Internality.+"]
+
+[[lean_lib]]
+name = "LeanMipstar"
+globs = ["LeanMipstar.+"]
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
