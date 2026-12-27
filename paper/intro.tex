@@ -1,0 +1,167 @@
+\begin{abstract}
+We give a proof of the halting reduction of Ji, Natarajan, Vidick,
+Wright and Yuen using finite modules. A program determines a word in
+one finitely presented algebra over $\B$. Halting is equivalent to the
+existence of a finite left module on which the word acts nontrivially.
+We test matrix shears carrying the successive suffixes of this word.
+To recover a module from nearly perfect strategies, we use internality
+of a relative commutant, expansion on a finite set of central summands
+and correction of tables indexed by binary vectors. The correction
+gives exact transitions even when the number of suffixes tends to
+infinity. Anchored repetition then gives the gap $1$ versus $1/2$.
+Balancing the products representing monomials gives a polynomial-time
+two-player one-round verifier, and hence a proof of $\MIP=\RE$.
+The proof has been formalized in Lean, including the efficient
+verifier and the internality and repetition theorems.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A finite-dimensional strategy may use an arbitrarily large amount of
+entanglement. We use the freedom to choose the dimension to encode a
+finite witness to a terminating computation. The difficulty is to
+extract such a witness when the players win with probability very close
+to one and there is no bound on the dimension.
+
+Write $c(0)\downarrow$ if a partial recursive program $c$ halts on input
+zero, and $c(0)\uparrow$ otherwise. We specify the codes in
+\S\ref{sec:clock}. Write $\omega^*(G)$ for the supremum
+of the winning probabilities of finite-dimensional tensor-product
+strategies for a two-player one-round game $G$.
+
+\begin{theorem}\label{thm:main}
+There is a computable map $c\mapsto G_c$ from program codes to explicit
+finite games with natural-number weights such that, for every $c$,
+\begin{align*}
+ c(0)\downarrow&\ \Longrightarrow\
+     \text{some finite-dimensional strategy wins $G_c$ with probability $1$},\\
+ c(0)\uparrow&\ \Longrightarrow\ \omega^*(G_c)\le 1/2.
+\end{align*}
+In particular $\omega^*(G_c)=1$ in the first case.
+\end{theorem}
+
+Theorem~\ref{thm:main} gives no time bound, and its game may be too
+large to use efficiently. A second construction gives a
+polynomial-time verifier, which only has to sample one question pair
+and test the answers. This is the form needed for $\MIP=\RE$.
+
+\begin{theorem}[Efficient verifier]\label{thm:efficient}
+There is a fixed classical randomized two-player one-round verifier
+which, on the binary representation of $c$, samples its questions
+with fair coins and checks the answers in time polynomial in the
+input length. On $c(0)\downarrow$ a finite-dimensional strategy is
+perfect. On $c(0)\uparrow$ the quantum value is at most $1/2$.
+\end{theorem}
+
+The same construction works for every recursively enumerable language
+in place of the halting problem. Together with an enumeration of
+strategies this gives the class equality for two provers and one round.
+
+\begin{theorem}\label{thm:class}
+A language $X\subseteq\{0,1\}^*$ is recursively enumerable if and only if
+there is a two-player one-round verifier, with polynomial-time sampling
+and decision, whose game on input $p$ has quantum value $1$ if $p\in X$
+and at most $1/2$ if $p\notin X$.
+\end{theorem}
+
+\paragraph{What has been checked in Lean.}
+Theorems~\ref{thm:main}, \ref{thm:efficient} and~\ref{thm:class} have
+complete Lean proofs, following the argument given here. They use only
+the standard axioms, and no published result is left as a hypothesis. In
+particular the proofs include the two substantial results that we take
+from the literature, on internality and on anchored repetition. The
+remarks on verifiers with several rounds or more than two provers, at
+the end of \S\ref{sec:efficient}, are proved only on paper. None of
+the theorems gives practical constants. The Lean code is available at
+\begin{center}
+\url{https://github.com/jalex-stark/mipstar-finite-modules}.
+\end{center}
+
+\paragraph{Relation to earlier work.}
+
+Ji, Natarajan, Vidick, Wright and Yuen proved the halting reduction
+with an efficient verifier \cite[Theorem 12.6]{JNVWY} and the
+class equality $\MIP=\RE$ \cite[Corollary 12.9]{JNVWY}. Here $\RE$
+consists of recursively enumerable languages. In $\MIP$ a classical
+polynomial-time verifier interacts with separated entangled provers
+with a constant gap between completeness and soundness.
+We derive the equality at the end of \S\ref{sec:efficient}.
+
+Our proof uses no game compression, introspection, low-degree tests
+or PCPs. Lin \cite{Lin} uses weak compressibility to treat
+tensor-product and commuting strategies in a common framework and
+also obtains $\MIP=\RE$. A closer parallel is the work of Burton
+and Juschenko \cite{BJ} on soficity. They repair partial permutations
+that almost centralize a group action and pass to separated classes
+on expanding pieces. We repair families of bits on such pieces.
+Their transitions must satisfy the laws of one fixed algebra.
+
+The passage from tables of bits to a finite module in
+\S\ref{sec:recovery} was directly inspired by the preprint
+\emph{The Unique Games Theorem} of OpenAI \cite{UG}. There a rank-one
+perturbation of a matrix preserves its values on a hyperplane. An
+elementary shear does the same to our tables. Looking for an argument
+that used this resemblance led us to work on finite sets, and to use
+one estimate for random hyperplanes both to correct the tables and to
+separate their classes. The estimate itself is adapted from the matrix
+section of that preprint. We do not use its main theorem.
+
+\subsection*{Outline of the proof}
+
+\emph{A clock.} A universal two-stack machine advances two counters
+together. A checking state can cancel equal increments, and a relation
+kills an excess on one side. On an infinite run periodicity in any
+finite action creates such an excess. On a terminating run a finite
+set of timed predecessors gives an action separating the initial word
+from zero. Linearizing gives a module over a fixed algebra $R$
+(\S\S\ref{sec:prelim}--\ref{sec:clock}).
+
+\emph{Testing multiplication.} A last-column shear over $R$ stores
+a monomial $v$. Conjugating by an elementary generator adds a shear
+carrying $sv$, with $s$ on the left. An auxiliary group supplies
+words for the shears. A sign reversal tests nontriviality of the full
+word. A detecting module gives a perfect strategy. Conversely, from
+a strategy with small loss in a game with eight answers per player we
+extract one approximately satisfying assignment to all the equations
+(\S\S\ref{sec:shears}--\ref{sec:games}).
+
+\emph{From matrices to a finite set.} Suppose the loss decays faster
+than every inverse power of a computable scale along nonhalting
+inputs. Averaging on additive subgroups gives three spectral gaps,
+for the auxiliary group, the ambient group on elementary matrix
+names and a subgroup fixing one column vector in the matrix model
+(\S\ref{sec:certificates}). Internality, due to Alekseev, Liu and
+Thom \cite{ALT}, represents the auxiliary relative commutant by
+finite-dimensional algebras. The ambient generators act approximately
+by permutations on their minimal central projections.
+
+The suffixes vary with the input. Convergence for each fixed word
+gives no control on their union. We smooth by a lazy conjugation
+average and use internality on arbitrary signed sums of central
+projections. We can then select \emph{one} expanding piece supporting
+all suffix tables and retaining the signal of the full word
+(\S\ref{sec:transfer}).
+
+\emph{From bits to a module.} Each point carries a bit for each
+binary vector. Stabilizer projection and decoding on hyperplanes
+improve the tables. Following Kun and Thom \cite{KT}, we obtain
+separated classes. Identities in the limit become equalities of
+classes at finite coordinates. Each suffix transition is exact,
+so errors cannot accumulate along the word. Compactness fixes a
+finite set of relators before the input (\S\ref{sec:recovery}).
+Detection contradicts nonhalting. A diagonal argument gives a
+uniform inverse power, and anchored repetition gives the constant
+gap (\S\ref{sec:amplification}).
+
+\emph{Verifier time.} A binary tree of commutators spells each
+monomial with quadratic length. The scale is then polynomial. After
+padding the question set to a power of two, we can sample and check
+the required copies in polynomial time (\S\ref{sec:efficient}).
+
+Appendices~\ref{app:correspondence}--\ref{app:verification} give
+the correspondence with Lean, an alternative argument for the group
+inputs and the verification record.
+
+\paragraph{Acknowledgement.}
+The mathematical argument and its Lean formalization
+were produced with the assistance of AI systems.

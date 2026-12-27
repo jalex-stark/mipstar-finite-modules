@@ -1,0 +1,407 @@
+\section{From signed equations to a game}\label{sec:games}
+
+This section turns the system of equations into a game and back. An
+exact solution gives a perfect strategy. A sequence of strategies with
+rapidly vanishing loss gives rapidly accurate solutions of the whole
+system. The precise statement is Proposition~\ref{prop:compiler}, and a
+reader willing to accept it can pass directly to
+\S\ref{sec:certificates}.
+
+We describe the conversion in detail because it must preserve a
+\emph{single} assignment to all the letters, even if the equations
+mention them with very different frequencies. We first give comparisons
+between functions of three-bit answers. We then pass from the weighted
+comparisons to a Boolean game table.
+
+\subsection{Splitting words and comparing answers}
+
+Prepend the equation $1=1$ (two empty words) to the list. For
+$u=(-1)^\eta v$ with $\eta\in\B$, form $uv^{-1}=a_0\cdots a_{\ell-1}$, reversing
+and inverting the right side. Give this occurrence of the equation
+its own labels $y_0,\ldots,y_{\ell-1}$, set $y_\ell=1$ and test
+\[
+       a_i y_{i+1}=y_i\ (0\le i<\ell),\qquad
+       1\cdot 1=(-1)^\eta y_0.
+\]
+Sample an equation uniformly, then one of its $\ell+1$ steps uniformly.
+The last step is present even when $\ell=0$. All steps are of the
+form $uv=(-1)^\eta z$ with operands a unit, a label, or an adjoint.
+This gives $2\cdot3^3=54$ patterns before substituting names. All
+unit operands use the same dummy label. Even the labels $y_i$
+have public questions shared by all their occurrences.
+
+Let $I=\B^2$ with basis $e=(1,0), f=(0,1)$. Each question, also
+called a context, has answers in $I\times\B$. A comparison specifies
+two questions and a Boolean function of the answer at each. In an
+operator solution a question has a projective measurement $(P_a)$,
+and function $b$ represents the reflection $\sum_a(-1)^{b(a)}P_a$.
+A comparison asks for equality of these reflections. We use the
+joint-measurement principle of constraint system games \cite{CM}.
+Comparisons are ordered. When linking a new bit to a prescribed
+one, send the new question to Alice. In other comparisons send the
+first named question to Alice.
+
+\begin{itemize}
+\item A single sign uses the first bit of its question. To impose
+commutation of two signs, introduce a fresh question and compare
+its first two bits with them. To impose a commuting triple with
+product $(-1)^\eta$, compare three bits of a fresh question with the
+three signs and compare their sum in $\B$ with the constant bit $\eta$
+on the same question.
+\item To impose anticommutation of $A,D$ introduce seven private
+signs and use six commuting triples, one for each row and column of
+\[
+       \begin{pmatrix} A&B&U\\ C&D&V\\ X&Y&Z\end{pmatrix}.
+\]
+All products are $+1$ except the last column, whose product is $-1$.
+Indeed $BDAC=YX=Z=-UV=-ABCD$. Commuting $B$ past $A$ and $C$
+past $D$ on the right and cancelling gives $DA=-AD$. Conversely,
+on one extra qubit take $B=\diag(1,-1)$ and let $C$ interchange
+the basis vectors. They anticommute and commute with $A,D$. Put $U=AB,V=CD,X=AC,Y=BD$
+and $Z=XY$. The two sign changes give $XY=YX=-UV=-VU$.
+The same extra qubit works for every square.
+\item For a mask bit and two signs, use two fresh questions. Link
+their first bits to the mask and their second bits respectively to
+the two signs. Compare the functions equal to the second bit when
+the first is one and zero otherwise. Writing $p$ for
+the projection on mask bit one and $F,F'$ for the signs, this
+compares $1-p+pF$ with $1-p+pF'$ and enforces commutation of each
+sign with $p$.
+\end{itemize}
+All these instructions have converses for reflections satisfying
+the specified laws, by taking joint spectral measurements and
+setting unused bits to zero.
+
+\subsection{Four coordinates}
+
+One public question gives the coordinate in $I$ on its first two
+bits. Write $p_i$ for the projection at $i$, and $D_1,D_2$ for the
+reflections given by these two bits. A \emph{matching of type $s$} is a
+sign $F$ tested against $D_a$ by commutation when $s_a=0$ and
+anticommutation when $s_a=1$. It satisfies $Fp_i=p_{i+s}F$ by the
+two eigenvalue equations. Use public signs $X_s$ for translations.
+Compare $X_0$ with the constant $+1$ on the coordinate question,
+test the three nonzero translations for their types and require
+$X_e,X_f,X_{e+f}$ to form a commuting triple of product one. Hence
+$X_i X_j=X_{i+j}$.
+
+For distinct $i,j,k$ a triangle with targets $F,G,H$ and sign
+$(-1)^\eta$ uses three fresh matchings of types $i+j,j+k,i+k$.
+Require them to be a commuting triple with that product, and compare
+each fresh matching to its target, in that order, using the
+membership bits of the pairs
+$\{i,j\},\{j,k\},\{i,k\}$ on the coordinate question.
+
+For each of the three operand positions use public signs $F^l_{ij}$
+indexed by its substituted label $l$ and the ordered pair $(i,j)$.
+For $i\ne j$ require type $i+j$. The slots with $i=j$ are unused. For each ordered triple of distinct
+sites use positive triangles with targets
+\[
+ (F^l_{ij},X_{j+k},F^l_{ik}),\qquad
+ (X_{i+j},F^l_{jk},F^l_{ik}).
+\]
+To test $uv=(-1)^\eta z$ take the signed triangle at $(0,e,f)$.
+On its oriented edge $(i,j)$ use $X_{i+j}$ for the unit,
+$F^l_{ij}$ for $l$, and $F^l_{ji}$ for $l^*$. Only the coordinate,
+translation and label questions are public. Every use of an
+instruction gets disjoint private questions.
+
+A \emph{ticket} is one comparison in this list, or a comparison of
+the first bit of a question with itself, one per question of the
+pattern, including unused slots. For each step sample a ticket
+uniformly. For endpoints $(x,b),(y,b')$ choose uniformly one of
+the following three checks. Ask $(x,x)$ or $(y,y)$ and require the
+entire answers to agree, or ask $(x,y)$ and require $b$ and $b'$
+of the respective answers to agree. Only the two questions are sent.
+Call the resulting loss the \emph{comparison loss}.
+
+For soundness we allow a reflection $R_{x,b}$ for each Boolean
+function of a question, with a cost $c_x\ge0$. For any noncommutative
+polynomial $p=\sum_w c_w w$ in those reflections which vanishes on
+the scalar signs of \emph{every} answer, require
+\begin{equation}\label{eq:local}
+ \norm{p(R_x)}_2\le \Big(\sum_w |c_w|\,|w|\Big)\sqrt{c_x}.
+\end{equation}
+The cost of a ticket is $c_x+c_y+Q(R_{x,b}-R_{y,b'})$. A pattern's
+cost is the uniform mean over its tickets, with the public names
+substituted.
+
+\begin{lemma}\label{lem:four}
+Exact label unitaries satisfying the signed equations give zero
+comparison loss. There is a fixed rule decoding a unitary for each
+label using only its public questions and the common public questions.
+For a sequence of realizations of any fixed pattern satisfying
+\eqref{eq:local}, rapid pattern cost implies rapid squared error
+of its decoded multiplication.
+\end{lemma}
+\begin{proof}
+Consider first the exact identities. For any matrix $F$ write
+its $(i,j)$ block in the $p_0$ corner as
+\[
+       [F]_{ij}=p_0 X_i F X_j p_0.
+\]
+If $F$ is a matching of type $i+j$, the middle product commutes
+with $p_0$. Thus $[F]_{ij}^*=[F]_{ji}$,
+$[F]_{ij}[G]_{jk}=[FG]_{ik}$ for the appropriate types, and
+$[X_{i+j}]_{ij}=p_0$. In particular readings are corner unitaries.
+Equality of $(p_i+p_j)F$ and $(p_i+p_j)F'$ implies equality of
+the readings, by multiplying on the left by $p_i$. Conversely a reading
+determines $p_iF=X_i[F]_{ij}X_j$ and, by adjunction, $p_jF$.
+A triangle therefore gives $[F]_{ij}[G]_{jk}=(-1)^\eta[H]_{ik}$.
+The two positive triangles allow either endpoint of a label to
+move while the other stays fixed. To go from $(i,j)$ to $(a,b)$,
+choose $t$ distinct from $i,a$ and pass through $(i,t),(a,t)$,
+omitting unchanged pairs. Thus all twelve readings agree. The last
+triangle gives the desired equation, with reversal for adjoints.
+
+To realize a solution, first extend by the actual suffix products
+$y_i$. Take four copies of the space, the diagonal coordinate
+measurement and the actual translations. For $F^l_{ij}$, $i\ne j$, use the label unitary in the
+$(i,j)$ block, its adjoint in $(j,i)$ and identity blocks on the
+other exchanged pair. Take the dummy unitary to be the identity. For a signed triangle whose readings
+are $u,v,z$ with $uv=(-1)^\eta z$, conjugate the three translations
+by a block diagonal unitary with blocks $uv,v,1$ at $i,j,k$ and
+one at the remaining site. Multiply the third matching by
+$(-1)^\eta$. This realizes precisely the three masked comparisons.
+Tensor with the common qubit for the squares. All contexts now have
+joint measurements. On a maximally entangled vector use these
+measurements and their transposes. Equal reflections have equal
+spectral projections, so each comparison and each self-check succeeds
+with certainty.
+
+For approximate data take the algebra of uniformly operator-bounded
+matrix sequences modulo those of rapid $2$-norm. The latter form
+a two-sided $*$-ideal. In this quotient \eqref{eq:local} gives all
+the scalar functional identities of a context, since the extra
+tickets bound every $c_x$ by a fixed multiple of the pattern cost.
+In particular the coordinate projections are
+$(1-R_{x,\ind_{\{i\}}})/2$ using the coordinate question $x$ and
+membership of its site in $\{i\}$. Orthogonality, the sum to one
+and $D_a=\sum_i(-1)^{i_a}p_i$ follow from scalar identities.
+All comparisons hold in the quotient, so the corner calculation applies.
+
+To return to full matrices use the map
+$D\mapsto\sum_{j\in I}X_j D X_j$ on the corner. Its four summands
+have orthogonal supports $p_j$, so it preserves products and
+adjoints and takes $p_0$ to $1$. In each finite dimension evaluate
+this expression on $[F^l_{0e}]_{0e}$ with the indicated formula for
+$p_0$, obtaining a matrix $M_l$ of uniformly bounded norm. Use a
+unitary polar completion $\widehat M_l$ with
+\[
+ \norm{\widehat M_l-M_l}_2\le\norm{M_l^*M_l-1}_2
+\]
+by the singular-value inequality $|1-s|\le|1-s^2|$ for $s\ge0$.
+The right side is rapid since the image in the quotient is unitary.
+Fix one choice as a function of the matrix. Thus every occurrence
+of a label is decoded identically, and the equation holds modulo
+rapid errors.
+\end{proof}
+
+\subsection{One cut, one set of decoded unitaries}
+
+Write $b_0=2^8$ for the number of Boolean functions of an answer and
+put $\mathcal P(a)=\sqrt{192 b_0^2 a}+24a$.
+
+\begin{lemma}\label{lem:cut}
+There is an integer $r\ge0$, independent of the equations, dimensions
+and sampling law, with the following property. Given a finite system
+of signed equations of two-sided lengths at most $b$, any probability
+law on the equations, and a strategy of comparison loss $a$, there
+are reflections satisfying \eqref{eq:local} in a common dimension
+$n$ with $0<n\le\rank T$ and mean ticket cost at most $4\mathcal P(a)$.
+For one assignment of unitaries the mean squared error of the original
+equations is at most $(b+1)^2 z$, where $z\ge0$ is the mean squared
+error of the split steps and
+\begin{equation}\label{eq:power}
+ K^{-(r+1)}(z-1/K)\le16\mathcal P(a)\qquad(K\in\N,\ K\ge r+2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First dilate all measurements to projective measurements. For each
+question the map $\xi\mapsto\sum_a\sqrt{A_a}\xi\otimes e_a$ is an
+isometry. Extend it on the copy with ancilla initialized to $e_0$
+to a unitary on the enlarged space and measure the ancilla. This
+uses common embeddings for all questions and similarly for Bob,
+preserving joint probabilities and the rank of the state matrix.
+
+Write $U_i,V_i$ for the two players' reflections for a question
+and function $i=(x,b)$, with Bob's transpose absorbed. For any
+two such indices $i,j$,
+\[
+      \norm{U_iT-TV_j}_{\HS}^2
+      =4\Prob\{\text{the two bits differ at }i,j\}
+\]
+by expanding the square. Thus $e_i=\norm{U_iT-TV_i}_{\HS}$ has
+square at most four times the self-check loss at $x$. For a ticket
+with endpoints $i,j$, put $Z=U_i-U_j$. Write $p_L,p_R,p_C$ for
+the two self-check losses and the cross-check loss of this ticket.
+Inserting $TV_j$ gives
+\[
+ \norm{ZT}_{\HS}^2\le 2\norm{U_iT-TV_j}_{\HS}^2+2 e_j^2
+       \le8(p_C+p_R).
+\]
+Thus $\E\norm{ZT}_{\HS}^2\le24a$ since
+$\E(p_L+p_R+p_C)=3a$. Give each function of each question
+weight $\lambda_i$ equal to the mean number of occurrences of that
+question at the two ends of a ticket. Then
+\[
+       \sum_i\lambda_i=2b_0,\qquad
+       \sum_i\lambda_i e_i^2\le12 b_0 a .
+\]
+
+We give the spectral cut calculation, using the method of
+Connes \cite{Connes} and the Hilbert--Schmidt inequality of Araki and
+Yamagami \cite{AY}. The formal argument uses the matrix estimates
+of Gao, Yu and Zhi \cite{GYZ}. Put $D=(TT^*)^{1/2}$ and
+$P_t=\ind_{(t,\infty)}(D^2)$ for $t>0$. We have
+$\norm{U_i D-DU_i}_{\HS}\le\sqrt2 e_i$.
+Indeed put $U_iT$ and $TV_i$ in the upper right corners of
+self-adjoint block matrices with zero diagonal. Absolute value
+contracts Hilbert--Schmidt distance on self-adjoint matrices,
+by expanding in the two eigenbases and using
+$\big||x|-|y|\big|\le|x-y|$. The upper left blocks of their absolute
+values give the assertion. In an eigenbasis of $D$, with eigenvalues
+$d_l$, integration from zero to infinity gives
+\begin{gather*}
+ \int \rank P_t\,dt=1,\qquad
+ \int\norm{ZP_t}_{\HS}^2\,dt=\norm{ZT}_{\HS}^2,\\
+ \int\norm{U_iP_t-P_tU_i}_{\HS}^2\,dt
+ =\sum_{l,j}|(U_i)_{lj}|^2|d_l^2-d_j^2|
+ \le 2\norm{U_iD-DU_i}_{\HS}.
+\end{gather*}
+The inequality is Cauchy--Schwarz, using
+$\sum_{l,j}|(U_i)_{lj}|^2(d_l+d_j)^2\le4$.
+Hence the integral of the $\lambda_i$-weighted sum of leakage costs
+plus the mean of $\norm{ZP_t}_{\HS}^2$ is at most
+$2\sqrt2\sqrt{2b_0\cdot12b_0 a}+24a=\mathcal P(a)$. Select one nonzero
+$P_t$ with the same bound after dividing by rank. All integrands
+are step functions and vanish on zero-rank cuts.
+
+Write $P_t=FF^*$ for an isometry from dimension $n$. Take $R_i$ to
+be the spectral sign of $F^*U_i F$, choosing $+1$ at zero. If $s_l$
+are the singular values of that compression, then
+\[
+ \norm{U_iF-FR_i}_{\HS}^2=2\sum_l(1-s_l)
+ \le2\sum_l(1-s_l^2)=\norm{U_iP_t-P_tU_i}_{\HS}^2.
+\]
+Set $c_x=n^{-1}\sum_b\norm{U_{x,b}F-FR_{x,b}}_{\HS}^2$.
+An identity in \eqref{eq:local} holds exactly for $U$ by spectral
+calculus. Moving $F$ past the letters of each monomial gives
+\eqref{eq:local} by telescoping. Inserting $U_iF$ and $U_jF$ between
+$FR_i$ and $FR_j$ bounds the squared mismatch by three times
+$c_x+c_y+n^{-1}\norm{ZF}_{\HS}^2$. Including the two context costs
+gives the bound $4\mathcal P(a)$.
+
+For each pattern there is an $r$ such that cost at most $K^{-(r+1)}$
+implies decoded squared error at most $1/K$ whenever $K\ge r+2$.
+Otherwise take a failure for $r=i$ and $K_i\ge i+2$. Its cost
+is rapid on scale $K_i$, contradicting Lemma~\ref{lem:four} at the
+first power. The maximum of the 54 exponents works for all of them.
+The proportion by weight above the cost threshold is at most
+$4K^{r+1}\mathcal P(a)$, and squared error is always at most $4$.
+This proves \eqref{eq:power}, since decoding uses the same matrices
+at shared questions.
+
+For a word with $\ell$ letters the $2$-norm error is at most the sum
+of the $\ell+1$ step errors in $2$-norm. This follows by replacing
+$y_i$ successively and using unitary invariance, including right
+multiplication by $v$ to recover the original equality. Squaring
+and applying Cauchy--Schwarz gives at most $(\ell+1)^2$ times the
+uniform mean squared step error. Average over equations.
+\end{proof}
+
+\subsection{An explicit table}
+
+We return to uniform sampling on the list with its initial $1=1$.
+Give all questions distinct natural-number addresses after identifying
+shared questions. For instance, use disjoint tags and pairing of
+integers. A private question records its equation, step and local
+index. Number the sign step zero and the letter steps $1,\ldots,\ell$. An intermediate label records its equation and position.
+Enumerate the local quadruples failing at least one of the three
+checks of some ticket of a pattern, before substituting the labels.
+Translate the questions to their addresses and concatenate these
+lists over all steps, giving a list $\mathcal D$ of forbidden
+quadruples. Use a fixed numbering of the eight answers. Put
+\[
+     M=1+\sum_{(x,y,a,b)\in\mathcal D}(x+y).
+\]
+The game has unit weight on every ordered pair of questions in
+$\{0,\ldots,M-1\}^2$. It accepts precisely the quadruples absent from
+$\mathcal D$.
+
+\begin{lemma}\label{lem:table}
+A perfect comparison strategy extends to a perfect strategy for this
+table. A strategy of table loss $\ell_0$ restricts to a comparison
+strategy of loss at most $64 M^2\ell_0$.
+\end{lemma}
+\begin{proof}
+A visible tuple appears in the list exactly when it fails some
+routed check. In fact a failing check specifies the two local
+endpoints, using the same endpoint twice for a self-check. This
+lifts every failure through substitution even if the two public
+names coincide, and every listed failure pushes forward. All checks
+have positive weight, since the list, every step set and every ticket
+set are nonempty. Perfect comparison loss therefore forces each
+forbidden joint probability to vanish. On addresses in range use
+the original measurements via the inverse numbering and fill the
+others arbitrarily. Conversely each forbidden probability is at
+most $M^2\ell_0$. Both addresses of a failed check are in range,
+so unused out-of-range names may be sent to zero. Sum over at most
+$8^2$ answer pairs for each check and average.
+\end{proof}
+
+The conjunction here is essential. If two hidden checks on the same
+pair require equality and inequality of a bit respectively, appending
+the two lists of wins would accept every answer. The printed table
+rejects every answer in that example. We use only the two implications
+of Lemma~\ref{lem:table}.
+
+\begin{proposition}\label{prop:compiler}
+Fix the rank, field and finite list $F$ before the input. There are
+a computable game $G^0_c$ with eight answers on each side and positive
+total weight, and a computable integer $b(c)$, with these properties.
+If $c(0)\downarrow$, a finite strategy wins perfectly. For any sequence
+$c_i$ and finite strategies of rapid loss on the scale
+$k_i=i+2+b(c_i)$ there are $\eps_i$-solutions for $w(c_i)$ with
+$\eps_i$ rapid on that scale. The numbers of pairs $(v,x)$, the
+lengths of their auxiliary words, and the numbers of instances of
+each fixed type in \eqref{eq:add}--\eqref{eq:adj} are at most $k_i$
+when the type fixes all parameters except the suffix.
+\end{proposition}
+\begin{proof}
+Use the table above for the equations of \S\ref{sec:shears}.
+Let $t$ be the number of equations including the initial one and $W$
+the sum of their expanded two-sided lengths. Set
+\begin{equation}\label{eq:scale}
+ b(c)=(|w(c)|+1)N+(|w(c)|+1)+M+(W+1)+t .
+\end{equation}
+Expansion, restriction to suffixes, pattern substitution and printing
+the finite lists and the full grid use computable list operations and
+bounded loops. The fixed lists may be hard-wired. Every auxiliary word
+$Z_{v,x}$ occurs in its square test. Each fixed type has at most
+$|w|+1$ suffix instances, including for an adjacent test where the
+suffix must begin in a specified letter. This proves the size bounds.
+Proposition~\ref{prop:exact} and Lemmas~\ref{lem:four}
+and~\ref{lem:table} give completeness.
+
+By Lemma~\ref{lem:table} the comparison loss $a_i$ is rapid. In
+\eqref{eq:power} take $K=k_i^{j+1}$ for each fixed $j$ and large
+$i$. Then
+\[
+ k_i^j z_i\le k_i^{-1}
+       +16 k_i^{j+(j+1)(r+1)}\mathcal P(a_i)\longrightarrow0 .
+\]
+The decoded unitaries are independent of this choice of $j$.
+Each individual equation has squared error bounded by
+$t(W+1)^2z_i\le \delta_i=k_i^3 z_i$. Extend the auxiliary assignment
+on positive letters to the free group. This gives exact unitaries
+on every word and reads the negative letters as adjoints.
+Take $\eps_i=\sqrt{\delta_i}+\delta_i+|\Lambda|\delta_i$.
+Auxiliary relators now have squared error at most $\eps_i^2$.
+Every normalization, ambient relator, square, addition, transvection,
+stabilizer and adjacent test has squared error at most $\delta_i$.
+The sum of commutation errors is at most $|\Lambda|\delta_i$, and
+the negative test bounds $Q(JZ_{w,e_o}J^*+Z_{w,e_o})$ by $\delta_i$.
+The zero label remains the empty word. All bounds hold simultaneously
+and $\eps_i$ is rapid.
+\end{proof}

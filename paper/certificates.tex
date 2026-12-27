@@ -1,0 +1,260 @@
+\section{Three group-algebra identities at one rank}\label{sec:certificates}
+
+The rest of the proof goes from approximate solutions back to finite
+modules. It needs three spectral gaps, for the auxiliary letters
+$\Lambda$, for the ambient letters $\Sigma$ and for the sublist $\Pi$
+that omits the column $o$. The first is used to apply internality, the
+second to find an expanding piece and the third to correct tables on
+that piece. We state each gap as an algebraic identity, since such an
+identity still gives information when the group relations hold only
+approximately. We use the idea of
+controlling a group by its root subgroups, as in Ershov and
+Jaikin-Zapirain \cite{EJ}, and the sum-of-squares formulation of
+spectral gap due to Ozawa \cite{Oz}. We construct the particular
+sums of squares needed here.
+
+In the real group algebra $\R[G]$ write $g^*=g^{-1}$, $|a|^2=a^*a$,
+and $a\preceq b$ if $b-a$ is a finite sum of such squares. This order
+is preserved by addition, nonnegative scaling and conjugation
+$a\mapsto u^*au$. For a nonempty finite list $D$ define
+\[
+ \Delta_D=\frac1{4|D|}\sum_{g\in D}|1-g|^2
+          =\frac1{2|D|}\sum_{g\in D}(1-g)
+          \quad\text{if the list is symmetric}.
+\]
+The first expression is always the definition. We have
+$0\preceq\Delta_D\preceq1$ by $|1-g|^2+|1+g|^2=4$.
+We also have $\Delta_D^2\preceq\Delta_D$. Indeed $B=1-2\Delta_D$
+is the mean of the list and its inverses. The mean of $|g-B|^2$
+on this doubled list equals $1-B^2=4(\Delta_D-\Delta_D^2)$.
+A certificate of rate $\kappa$ is an identity
+$\kappa\Delta_D\preceq\Delta_D^2$. We count repetitions, including
+the two formal signs of an involution. For example a list containing
+one involution twice has Laplacian $(1-g)/2$.
+
+\subsection{Averages on additive axes}
+
+\begin{lemma}\label{lem:axes}
+Let $A\ge1$ axes in a group be additive maps from a field of
+order $Q_0$ and characteristic two. Suppose that for each distinct
+pair $X,Y$ one can reparametrize the two axes by additive bijections
+so that \eqref{eq:pair} holds with an additive map $C_{XY}$
+commuting with both axes. Put $c=Q_0^{-1/2}$.
+The list of all axis elements has a certificate of rate
+$\kappa_0=(1-(A-1)c)/(2A)$. In particular $Q_0\ge4A^2$ gives rate
+$1/(4A)$. The same holds with both signs, so $H$ has the latter
+certificate for $\Lambda$ with $A=h$.
+\end{lemma}
+\begin{proof}
+Write $p_X=\E_a X(a)$. It is a self-adjoint projection and parameter
+permutations do not change the mean. For one pair let $p,p'$ be its
+two averages and $z$ the central average. Then $z$ commutes with
+both and $zpp'=zp'p$. Moreover
+\[
+ pp'p=zpp'+c^2(1-z)p,\qquad p'pp'=zp'p+c^2(1-z)p'.
+\]
+In the first triple average fix the sum of the two $X$ parameters.
+For a nonzero $Y$ parameter $b$, commuting past $Y(b)$ averages the
+central parameter over the field since $a\mapsto ab$ is bijective.
+For $b=0$ the contribution is $p/Q_0$ instead of $zp/Q_0$. Interchange
+the axes for the second identity. The commuting case has $z=1$.
+
+Set $D_X=1-p_X$. We claim
+\[
+ 0\preceq (D_X+D_Y)^2-(1-c)(D_X+D_Y).
+\]
+On $z$ the difference is $c z(D_X+D_Y)+2zD_XD_Y$, a nonnegative
+sum of projections. On $a=1-z$ put $t=p+p'-1$. Then
+$a(t+1)(t^2-c^2)=0$, since $pt^2=pp'p$ and $p't^2=p'pp'$.
+Here the required difference, multiplied by $a$, is
+\[
+ a(1-t)(c-t)=
+  \frac{1+c}{2c(1-c)^2}\,|a(t+1)(c-t)|^2
+ +\frac{2(1+c)}{(1-c^2)^2}\,|a(t^2-c^2)|^2 .
+\]
+Indeed the scalar identity holds modulo $(t+1)(t^2-c^2)$ by evaluation
+at its three distinct roots. This is the cubic calculation for $H$.
+
+For use on the block axes below, the same pair bound also follows
+from a single compression. Work in the $a$ summand, writing its
+unit as $1$ and its cut projections again as $p,p'$. From
+$p'pp'=c^2p'$ we get
+\[
+ c(p+p')-(pp'+p'p)=c^{-1}|cp-pp'|^2.
+\]
+Adding $|u|^2$ with $u=1+c-p-p'$ gives $(1+c)u$, so
+$0\preceq u$. The required difference is $|u|^2+(1-c)u$.
+
+Summing the pair bounds over unordered pairs gives
+$(\sum_X D_X)^2\succeq(1-(A-1)c)\sum_X D_X$, using $D_X^2=D_X$.
+The Laplacian is $\sum_X D_X/(2A)$, proving the result. A reduction
+of the rate adds a nonnegative multiple of the Laplacian to the
+sum of squares.
+\end{proof}
+
+\subsection{Changing the list}
+
+\begin{lemma}\label{lem:change}
+Under the hypotheses of Lemma~\ref{lem:axes}, suppose
+$Q_0\ge4A^2$ and let a symmetric list of size $I$ be nonempty.
+Each of its letters is a product of at most $L$ axis elements and
+each axis element a product of at most $M$ list entries. Set
+\[
+ a=4A(L+1)^2,\quad b=I(M+1)^2,\quad
+ n=\lceil 2ab/\kappa_0\rceil .
+\]
+The new list has a certificate of rate $1/(16(n^2b+1))$.
+\end{lemma}
+\begin{proof}
+Write $E$ for the axis Laplacian and $D$ for the new one. The
+algebraic Cauchy--Schwarz inequality
+$|\sum_{i=1}^l u_i|^2\preceq l\sum_i |u_i|^2$ follows by summing
+$|u_i-u_j|^2$ over pairs. Telescope $1-g_1\cdots g_l$ using the
+successive prefixes, whose left multiplication preserves squares.
+In the direction $D\preceq aE$ first use
+\[
+ |1-X(t)|^2
+ \preceq 2\E_z\big(|1-X(t-z)|^2+|1-X(z)|^2\big)
+ =4\E_z|1-X(z)|^2 .
+\]
+The mean $\E_z|1-X(z)|^2$ is bounded by $4AE$, so a single
+axis element costs at most $16AE$, independently of $Q_0$.
+Telescoping, dividing by four and averaging gives $D\preceq aE$.
+In the reverse direction each individual letter costs at most
+$4ID$, giving $E\preceq bD$.
+
+Put $P_j=(1-E)^j$, $R_j=P_j^*EP_j$. Conjugating the gap and
+using $1-E\succeq0$ gives
+\[
+  R_{j+1}+\kappa_0 R_j
+    \preceq R_{j+1}+|EP_j|^2\preceq R_j.
+\]
+In the last inequality the remainder is $(EP_j)^*(1-E)(EP_j)$.
+Thus $R_j$ decreases, and summing gives
+$E\succeq R_n+\kappa_0\sum_{j<n}R_j\succeq(1+n\kappa_0)R_n$.
+Also $|1-P_n|^2=|\sum_{j<n}EP_j|^2\preceq n\sum_{j<n} R_j\preceq n^2 E$.
+For $P=P_n$ this yields $P^*DP\preceq D/2$ and
+$|1-P|^2\preceq n^2 bD$. There is no commutation assumption on $D,E$.
+Set $s=1/(4(n^2b+1))$. The claim follows by expanding
+\begin{align*}
+ D^2-\tfrac{s}{4}D
+  ={}&|D-s(1-P)|^2+s(D/2-P^*DP)+s(1-P)^*D(1-P)\\
+     &+s^2(n^2 b D-|1-P|^2)+(s/4-s^2 n^2 b)D .
+\end{align*}
+Each term on the right is a sum of squares since $s n^2 b\le 1/4$.
+\end{proof}
+
+\subsection{Two block cycles and the finite relations}
+
+\begin{proposition}\label{prop:cycles}
+For the fixed presentation we can choose $m$, a finite
+$F_0\subseteq\Omega$, rates $0<\mu,\nu\le1$ and $T_*\ge1$,
+all before the input, with certificates in $\R[L_{F_0}]$ for
+$\Sigma,\Pi$ at rates $\mu,\nu$ respectively, and
+\begin{equation}\label{eq:rank}
+       T_*\mu,\ T_*\nu\ge1,\qquad
+       72(2^{24}T_*^4)^2\le N .
+\end{equation}
+Moreover there are fixed words $a_x$ in the unit transvections,
+one for each $0\ne x\in V$, taking $e_o$ to $x$ on $V$. In
+$L_{F_0}/P_{F_0}$ they satisfy
+\begin{equation}\label{eq:cosets}
+    t a_x P_{F_0}=a_{t x} P_{F_0},\qquad
+    g a_x P_{F_0}=a_x P_{F_0}\quad(x_j=0),
+\end{equation}
+where $t$ is a unit transvection and $g\in\Sigma$ has column $j$.
+\end{proposition}
+\begin{proof}
+First work in the actual padded matrices. Write
+$m=12t_0+9=3a=4b+1$ with $a=4t_0+3,\ b=3t_0+2$.
+For $\Sigma$ split the coordinates into three blocks of size $a$
+and use the three arrows around a directed cycle. An arrow points
+from a row block to a column block. For $\Pi$ split the complement
+of $o$ into four blocks of size $b$ and use the four cyclic arrows
+together with one from the singleton row $o$ to the first block.
+No column $o$ is used.
+
+For block size $e$ use the field $K=\F_{2^e}$ in a binary basis.
+Write $B_\sigma(u)$ for the binary matrix of $x\mapsto u\sigma(x)$
+where $\sigma$ is a field automorphism and $u\in K$. Every binary
+$e$-by-$e$ matrix is a sum of $e$ such terms, one per automorphism.
+Indeed the automorphisms are independent over $K$ as functions.
+In a shortest dependence, evaluate at $yx$ and subtract the
+dependence at $x$ times one automorphism's value at $y$. Choosing
+$y$ where two differ gives a shorter dependence. The $e$ powers of
+Frobenius therefore form a basis of the $e$-dimensional $K$-space
+$\End_{\B}(K)$.
+
+On each arrow and for every coefficient name $r$ and automorphism
+$\sigma$, use the additive axis whose shear block is $B_\sigma(u)r$.
+For the extra arrow take just its first row. The numbers of axes
+are $3(d+1)a$ and $5(d+1)b$. There are no opposite arrows. Blocks
+on noncomposing arrows commute. For consecutive arrows the
+commutator is the shear with the product block, because the three
+blocks of indices are disjoint. The identity
+\[
+      B_\sigma(u) B_\tau(v)= B_{\sigma\tau}(u\sigma(v))
+\]
+holds also after restricting the left factor and the product to
+the first row. With the ordered coefficient product $rr'$ and the
+reparametrization $v=\sigma^{-1}(v')$, this is \eqref{eq:pair}.
+The resulting central block commutes with both axes. Reversing the
+pair inverts the central factor. Thus Lemma~\ref{lem:axes} applies.
+
+An axis element is a product of at most $e^2$ allowed letters by
+expanding its entries. Conversely each elementary letter along an
+arrow is a product of at most $e$ axis elements, by decomposing the
+binary matrix unit as above. This includes the singleton row by
+taking the corresponding matrix unit in the first row. From any
+starting row take one outgoing arrow with the required coefficient,
+then at most three further arrows with coefficient $1$ to reach
+the desired column block. At every intermediate step one may choose
+a coordinate distinct from the original row, since $e\ge2$.
+Using \eqref{eq:stein} to extend a path costs at most $2(l+e)$
+letters if the previous bound was $l\ge e$. Hence $L=64e$ and
+$M=e^2$ suffice in Lemma~\ref{lem:change}. All inverse letters have
+the same matrix values as the positive ones.
+
+Set
+\[
+ B_*=100(d+1)(m+1)^2,\qquad p_*=(B_*+1)^2 B_*,
+ \qquad T_*=16\big((8p_*^2 B_*+1)^2p_*+1\big).
+\]
+For each cycle $4A,I,L,M$ are at most $B_*$. Choose $t_0$ so large that
+$4(5(d+1)m)^2\le\min(2^a,2^b)$ and the second inequality of
+\eqref{eq:rank} holds. This is possible since $d$ is fixed and
+$T_*$ is polynomial in $m$. Then $4A^2\le |K|$ for both cycles.
+The comparison factors in Lemma~\ref{lem:change} are at most $p_*$
+and $1/\kappa_0\le4A$. Thus its step count is at most
+$8p_*^2 B_*+1$, giving the stated two rates. The field
+$\mathbb K$ for $H$ is chosen separately at this same rank.
+
+We next check \eqref{eq:cosets} in the matrices. Choose a pivot
+$p$ in the support of $x$. Interchange $o,p$ by three unit
+transvections if necessary, then add coordinate $p$ to the other
+coordinates of the support, giving $a_x$. The binary stabilizer of
+$e_o$ is generated by unit transvections with column different from
+$o$. Indeed its complementary block is invertible and can be
+eliminated by row additions and swaps there, leaving only additions
+to row $o$. This proves the first coset identity. For $x_j=0$,
+conjugating $x_{ij}(r)$ back through each filling transvection keeps
+it a product of roots in column $j$, by \eqref{eq:stein} since the
+filled row differs from $j$. The pivot swap now takes column $j$
+to a column different from $o$, since $j\ne p$. This proves the
+second identity, also for inverses.
+
+Finally choose words in the named alphabet for every axis value
+and central value used above. These exist by the entry expansions
+and commutator formulas. Add to $F_0$ the true word equalities for
+axis addition, the pair laws (including additivity of the central
+maps and commutation with both axes) and both sets of bounded word
+expressions. For \eqref{eq:cosets} choose one witnessing word on $\Pi$ for each
+equality and retain the corresponding word identity. All lists are
+finite, even the lists ranging over the two fields. Thus the same
+proofs hold in $L_{F_0}$, and the certificates and coset identities
+persist under enlarging $F_0$ inside $\Omega$.
+\end{proof}
+
+We have made no assertion that these finitely many identities present
+the entire elementary group. The distinction will matter when we
+construct the module.

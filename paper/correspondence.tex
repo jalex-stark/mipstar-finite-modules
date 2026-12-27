@@ -1,0 +1,177 @@
+\section{Correspondence with the formal proof}\label{app:correspondence}
+
+Each row gives the principal declarations for one result. Some
+statements in the text paraphrase or specialize a single declaration,
+and others combine several, in which case all of them are listed. Paths omit \texttt{.lean}.
+The files are in the repository linked in \S\ref{sec:intro}.
+In paths, \texttt{F}, \texttt{S}, \texttt{I} and \texttt{H} denote its
+directories \texttt{FiniteModules}, \texttt{Support},
+\texttt{Internality} and \texttt{LeanMipstar}, respectively.
+In declaration names \texttt{F.} and \texttt{A.} stand for
+\texttt{FiniteModules.} and \texttt{MIPStar.Connes.AltInternality.}
+
+\begingroup
+\footnotesize
+\newcommand{\entry}[2]{\noindent
+  \makebox[.32\linewidth][l]{\texttt{#1}}%
+  \begin{minipage}[t]{.68\linewidth}\raggedright\ttfamily#2\end{minipage}\par}
+\newcommand{\correspond}[2]{\par\addvspace{7pt}\noindent
+  \begin{minipage}{\linewidth}
+  \makebox[.072\linewidth][l]{\normalsize\bfseries\ref{#1}}%
+  \begin{minipage}[t]{.928\linewidth}#2\end{minipage}
+  \end{minipage}\par}
+\newcommand{\colhead}{\par\medskip\noindent
+\makebox[.072\linewidth][l]{\normalsize\bfseries No.}%
+\makebox[.297\linewidth][l]{\normalsize\bfseries File}%
+{\normalsize\textbf{Lean declaration}}\par\nobreak
+\vspace{2pt}\hrule\nobreak}
+\colhead
+\correspond{thm:main}{%
+\entry{F/Unconditional}{F.stageB\_perfect, F.stageB}%
+\entry{F/Attainment}{F.Attained.to\_gap}%
+\entry{H/Statement}{MIPStar.HaltingReducesToQValueGap}}
+\correspond{thm:efficient}{%
+\entry{F/Efficient}{F.Poly.halting\_verifier, F.Poly.EfficientVerifier}}
+\correspond{thm:class}{%
+\entry{F/Efficient}{F.Poly.mipstar\_eq\_re}%
+\entry{H/Language/Protocol}{MIPStar.Language.OneRound, MIPStar.Language.re\_of\_oneRound}}
+\correspond{lem:linear}{%
+\entry{S/Sec5/Linearize}{Sec5.Linearize.detected\_iff}}
+\correspond{lem:machine}{%
+\entry{H/Machine/Univ/Turing}{MIPStar.Machine.Univ.exists\_universal\_halting}%
+\entry{F/Head}{F.Head.reflection}%
+\entry{F/Simulation}{F.Scanner.simulation}%
+\entry{F/Machine}{F.flat\_compiler}}
+\correspond{prop:clock}{%
+\entry{S/ClockPositive}{Stack.detection}%
+\entry{S/ClockNegative}{Stack.no\_detection}%
+\entry{F/Clock}{F.detect\_iff}%
+\entry{F/Machine}{F.clock\_reduction}}
+\correspond{lem:spell}{%
+\entry{F/Heis}{F.Heis.presentation}%
+\entry{F/Blocks}{F.Blocks.laws}%
+\entry{F/SpellEval}{F.Spelling.normalized}%
+\entry{F/Columns}{F.Columns.evaluate}%
+\entry{F/Printing}{F.Spelling.printable}}
+\correspond{prop:exact}{%
+\entry{F/FiniteImage}{F.FiniteImage.extend}%
+\entry{F/Regular}{F.LeftRegular.anti}%
+\entry{F/Realization}{F.Model.pass}%
+\entry{F/TrueRows}{F.TrueRows.realize}}
+\correspond{lem:four}{%
+\entry{S/GadgetFrame}{Gadget.Frame.extract}%
+\entry{S/GadgetSpread}{Gadget.Frame.spread\_mul}%
+\entry{S/WireUniform}{Wire.rapid\_zero}%
+\entry{S/WireWords}{Wire.Words.complete}}
+\correspond{lem:cut}{%
+\entry{S/PlayGeneral}{Play.extract\_povm}%
+\entry{F/Decoder}{F.Decoder.exponent, F.Decoder.signed}%
+\entry{F/Power}{F.Power.average}}
+\correspond{lem:table}{%
+\entry{F/Rows}{F.Packet.exact\_table}%
+\entry{F/Format}{F.Packet.ticket\_pos}%
+\entry{F/Comparison}{F.Comparison.extend, F.Comparison.restrict}}
+\correspond{prop:compiler}{%
+\entry{F/PrintTests}{F.Checks.reserveC}%
+\entry{F/Room}{F.Checks.fits}%
+\entry{F/CheckMatrix}{F.Checks.sound}%
+\entry{F/Game}{F.exact\_game, F.extract\_game, F.build\_game}}
+\newpage\colhead
+\correspond{lem:axes}{%
+\entry{F/Average}{F.Heis.Pair.triple}%
+\entry{F/Cubic}{F.Cubic.positive}%
+\entry{F/PairSOS}{F.Heis.Pair.bound}%
+\entry{F/Axes}{F.Heis.certificate}%
+\entry{S/SosCertificate}{RootSOS.certificate}}
+\correspond{lem:change}{%
+\entry{S/SosWideMean}{RootSOS.wide\_words}%
+\entry{S/SosCompare}{RootSOS.Gap.change}%
+\entry{S/SosWideTime}{RootSOS.Witness.wide\_certificate}%
+\entry{S/SosWideRank}{RootSOS.Witness.wide\_polynomial}}
+\correspond{prop:cycles}{%
+\entry{S/RootHalting}{RootCycle.charts}%
+\entry{S/RootTravel}{RootCycle.Layout.wide}%
+\entry{S/RootWindow}{RootWindow.orbit}%
+\entry{S/SosWideRank}{RootSOS.wide\_both}%
+\entry{F/Charts}{F.TrueRows.from\_charts}}
+\correspond{thm:alt}{%
+\entry{F/Internals}{F.Internal.alt}%
+\entry{F/Published}{F.Published.ALT}%
+\entry{S/LiftSpectral}{AuxLift.spectral}%
+\entry{I/MatrixALTInternality}{A.exists\_matrixALT\_internal\_relative\_commutant}}
+\correspond{lem:simultaneous}{%
+\entry{F/Internal}{F.internal\_of\_heat}%
+\entry{S/Sec7/FromCertificate}{Sec7.MatrixHeat.bounds}%
+\entry{S/Sec7/Simultaneous}{Sec7.MatrixHeat.simultaneous}}
+\correspond{lem:match}{%
+\entry{S/Sec7/Overlap}{Sec7.Resolution.matrix\_matching}%
+\entry{S/Sec7/Bins}{Sec7.Bins.fromMatching}%
+\entry{S/Sec7/Normalize}{Sec7.Geometry.normalized\_permutations}}
+\correspond{lem:partition}{%
+\entry{S/Sec7/LocalGap}{Sec7.LocalGap.partition}%
+\entry{S/Sec7/Partition}{Sec7.partition\_of\_local\_gap}%
+\entry{S/Sec7/Decompose}{Sec7.Decompose.fromRelators}}
+\correspond{prop:piece}{%
+\entry{S/Sec7/Selection}{Sec7.Selection.simultaneousSelection}%
+\entry{S/Sec7/Endpoint}{Sec7.Outcome.transfer\_to\_piece}%
+\entry{S/ShortSelected}{Sec5.Selected.select}}
+\correspond{lem:project}{%
+\entry{S/StabProjection}{Stabilizer.projection}%
+\entry{S/StabSample}{Stabilizer.rounding}%
+\entry{S/StabRate}{Stabilizer.rate\_zero}%
+\entry{S/QuotData}{Improve.Bit.Canonical.Named.data}}
+\correspond{lem:tails}{%
+\entry{S/RankSampler}{RankSampler.sampler}%
+\entry{S/Tail}{RankTail.tail}%
+\entry{S/TailRank}{RankTail.choose\_scale}%
+\entry{S/ImproveTail}{Improve.two\_tails}}
+\correspond{prop:improve}{%
+\entry{S/Sec4/Decode}{Sec4.Decode.hyperplane}%
+\entry{S/ImproveBounds}{Improve.improve, Improve.separate, Improve.bounds}}
+\newpage\colhead
+\correspond{prop:algebra}{%
+\entry{S/RootAction}{SteinbergAction.Roots.module\_formula}%
+\entry{S/RootInfiniteModel}{Improve.Bit.Shape.infinite\_algebra}%
+\entry{S/ImproveAlgebra}{Improve.Bit.Model.algebra}}
+\correspond{prop:clusters}{%
+\entry{S/Sec5/Net}{Sec5.net\_exists, Sec5.Repair.reps}%
+\entry{S/Clusters}{FiniteClusters.rounding}%
+\entry{S/Sec5/Descend}{Sec5.Repair.descend}%
+\entry{S/Sec5/Chains}{Sec5.Repair.detect}%
+\entry{S/Direct}{FiniteClusters.recover}}
+\correspond{prop:finite}{%
+\entry{F/Compact}{F.Suffix.compact, F.Suffix.enough}%
+\entry{F/Window}{F.Suffix.sample\_model, F.Suffix.enlarge}%
+\entry{S/RootProject}{RootTable.certificate}%
+\entry{F/Direct}{F.direct\_groups}%
+\entry{F/DirectTransfer}{F.transfer\_direct}}
+\correspond{lem:gap}{%
+\entry{F/Diagonal}{F.uniform\_gap}%
+\entry{F/Direct}{F.direct\_for\_clock}}
+\correspond{thm:bvy}{%
+\entry{H/ParRep/Anchored}{MIPStar.anchored\_value\_decay}}
+\correspond{prop:amplify}{%
+\entry{F/Amplify}{F.amplify\_no}%
+\entry{F/Repeat}{F.repeat\_exact}%
+\entry{F/Effective}{F.Effective.repeat\_primrec}%
+\entry{F/Attainment}{F.repeat\_perfect, F.finish\_perfect}%
+\entry{F/Direct}{F.attained\_of\_alt}}
+\correspond{prop:language}{%
+\entry{F/Efficient}{F.Poly.verifier, F.Poly.protocol}%
+\entry{F/Inputs}{F.Poly.words}%
+\entry{F/Balanced}{F.Balanced.mid\_val, F.Balanced.mid\_length}%
+\entry{F/Short}{F.Balanced.spell\_val, F.Balanced.spell\_length}%
+\entry{F/Short}{F.Balanced.realize}%
+\entry{F/PolyFile}{F.Poly.file\_poly, F.Poly.reserve\_bound}%
+\entry{F/PolyTable}{F.Poly.bans\_poly, F.Poly.bans\_bound}%
+\entry{F/Gap}{F.Poly.language\_gap}%
+\entry{F/Carry}{F.Carry.pad\_yes, F.Carry.pad\_no}%
+\entry{F/Decide}{F.Poly.decider}%
+\entry{F/Values}{F.Fields.power\_law, F.Fields.value\_eq, F.Fields.perfect}}
+\correspond{thm:other}{%
+\entry{F/Main}{F.stageA}%
+\entry{F/Published}{F.StageA, F.Published.EJPropertyT, F.Published.EJFinitePresentation, F.Published.Ozawa}%
+\entry{F/Groups}{F.build\_groups}%
+\entry{F/Kazhdan}{F.Displacement.ej\_bound}%
+\entry{F/Rational}{F.OzawaStep.real\_gap}}
+\endgroup

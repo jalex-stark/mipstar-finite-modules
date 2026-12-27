@@ -1,0 +1,102 @@
+\section{Conventions and finite actions}\label{sec:prelim}
+
+We take $\N$ to include zero, use $\B=\Z/2\Z$ for bits and write
+$\ind_E$ for the indicator of an event $E$. Expectations on finite
+sets are uniform unless weights are specified.
+
+\paragraph{Games.}
+Questions and answers range over finite sets $X,Y$ and $A,B$,
+respectively. The referee draws $(x,y)$ with probability
+$p(x,y)/\sum_{u,v}p(u,v)$, sends $x$ to Alice and $y$ to Bob, and
+accepts answers $a,b$ according to a Boolean predicate $D(x,y,a,b)$.
+The weights $p$ are nonnegative reals with positive total weight.
+A natural-weight code gives the four sizes, a list of triples $(x,y,k)$
+adding $k\in\N$ to $p(x,y)$, and a list of accepted quadruples. Indices
+start at zero. Entries with out-of-range indices are ignored.
+Repetition of a quadruple does not affect acceptance.
+
+A strategy consists of a unit vector $\psi\in\C^n\otimes\C^{n'}$ and,
+for each question, positive semidefinite matrices $A^x_a$ or $B^y_b$ summing to the
+identity over the answers. We call such measurements POVMs. A projective
+measurement has pairwise orthogonal projections as its effects.
+The win probability is the expectation of
+$D$ for the above questions and the conditional probabilities
+\[
+ \ip{\psi}{(A^x_a\otimes B^y_b)\psi}
+   =\Tr\big(T^* A^x_a T (B^y_b)^{\mathsf T}\big),\qquad
+ T_{ij}=\psi_{ij},\quad \Tr T^*T=1.
+\]
+Here $\Tr$ is the ordinary trace. When working with $T$ we write Bob's
+effects \emph{after} transpose. To return to the tensor product we
+transpose them back. For $T=I/\sqrt n$ the last formula uses the
+normalized trace $\tr=\Tr/n$. We put
+\[
+ \norm{M}_{\HS}^2=\Tr M^*M,\qquad Q(M)=\norm M_2^2=\tr M^*M
+\]
+with the latter convention on square matrices of positive size.
+A contraction has operator norm at most one. A reflection is a
+self-adjoint unitary. Inner products are linear in the second variable,
+with real part understood when using the real Hilbert space of matrices.
+
+\paragraph{Words and modules.}
+Products act on the left, so $T_{sv}x=T_s(T_v x)$. For permutations
+$\sigma$ we use the same order and act on functions by
+$f\mapsto f\circ\sigma^{-1}$. Write $\emptyset$ for the empty word.
+A monomial presentation on a finite alphabet $S$ consists of finitely
+many laws $u=v$ or $u=0$, with $u,v\in S^*$. It presents the unital
+associative algebra $R$ obtained from $\B\langle S\rangle$ by the
+two-sided ideal of these laws. We use the same letter for a word and
+its monomial in $R$, with $\emptyset$ representing $1$.
+
+A pointed action assigns to each letter a self-map of a set fixing
+a distinguished point $\bot$. The laws must hold on the entire set,
+with $0$ the constant map to $\bot$. Such an action detects $w$ if
+$T_w x\ne\bot$ for some $x$. A left $R$-module detects $w$ if $wx\ne0$
+for some $x$. Modules are unital and finiteness refers to the underlying
+set.
+
+\begin{lemma}\label{lem:linear}
+A word is detected by a finite pointed action satisfying the laws
+if and only if it is detected by a finite left $R$-module.
+\end{lemma}
+\begin{proof}
+For a finite pointed action take the binary vector space with one basis
+vector $e_x$ for each $x\ne\bot$ and put $e_\bot=0$. The operators
+$e_x\mapsto e_{T_s x}$ respect this convention. By induction every word
+takes $e_x$ to $e_{T_w x}$, so all the laws hold on a basis. The action
+factors through $R$ and preserves detection. Conversely, forget the
+addition on a detecting module and take zero as the distinguished point.
+\end{proof}
+
+\paragraph{Limits.}
+For an integer scale $k_i\to\infty$, an error $a_i\ge0$ is
+\emph{rapid} if $k_i^j a_i\to0$ for every $j\in\N$. Unless otherwise
+specified the limit is ordinary. We also use the definition along
+a filter, taking all limits along that same filter. Finite sums,
+multiplication by a fixed polynomial in $k_i$ and taking fixed positive
+roots preserve rapid decay. Uniform estimates for a varying finite
+family mean estimates on its maximum. An unqualified $o(1)$ need
+only tend to zero. In particular, multiplying it by the length of a
+varying word is generally unjustified.
+
+\paragraph{Principal notation.}
+The following symbols keep their meaning in several sections. Other
+letters are mostly local to the section or proof that introduces them.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+Symbol & Meaning & Introduced in\\
+\hline
+$S$, $R$ & alphabet and fixed algebra over $\B$ & \S\ref{sec:clock}\\
+$w=w(c)$ & word attached to the program $c$ & \S\ref{sec:clock}\\
+$V=\B^m$, $N=2^m$ & binary labels and their number & \S\ref{sec:shears}\\
+$\Sigma$, $\Pi$ & signed ambient letters, and those of column $\ne o$ & \S\ref{sec:shears}\\
+$\Omega$, $F$ & true ambient words, and a finite set of them & \S\ref{sec:shears}\\
+$H$, $\Lambda$ & auxiliary group and its signed letters & \S\ref{sec:shears}\\
+$Z_{v,x}$ & auxiliary word for the suffix $v$ and label $x$ & \S\ref{sec:shears}\\
+$k_i$ & scale on which errors are rapid & \S\ref{sec:games}\\
+$\mu$, $\nu$ & spectral rates for $\Sigma$ and $\Pi$ & \S\ref{sec:certificates}\\
+$Y$, $\tau_g$ & expanding piece and its permutations & \S\ref{sec:transfer}\\
+$f=(f_x)_{x\in V}$, $T_s$ & table of bits on $Y$, and a letter acting on tables & \S\ref{sec:transfer}\\
+$\delta(f)$, $\epsilon(f)$ & largest defect, and mean addition error & \S\S\ref{sec:transfer}, \ref{sec:recovery}
+\end{tabular}
+\end{center}

@@ -1,0 +1,557 @@
+\section{Finite correction and recovery of a module}\label{sec:recovery}
+
+It remains to build a finite module from the tables on one expanding
+piece. We proceed as follows.
+\begin{enumerate}
+\item Any table can be replaced by one whose entries are nearly
+invariant under the stabilizers of their labels, at a cost controlled
+by its defects (Lemma~\ref{lem:project}).
+\item For such tables, expansion makes large local errors rare
+(Lemma~\ref{lem:tails}). Decoding each row to a linear function then
+halves the mean error up to $o(1)$, and two accurate tables are either
+very close or well separated (Proposition~\ref{prop:improve}).
+\item In the limit the accurate tables form an $R$-module
+(Proposition~\ref{prop:algebra}).
+\item By the separation, accurate tables fall into classes, and the
+module laws and suffix steps hold exactly between classes
+(Proposition~\ref{prop:clusters}).
+\item A compactness argument chooses the finite set $F$ of relators
+before the word is given (Proposition~\ref{prop:finite}).
+\end{enumerate}
+
+\paragraph{The example with errors.}
+Return to the example of \S\ref{sec:exactpicture}, with its two tables
+$b^\emptyset$ and $b^s$. Suppose they are changed on a small proportion
+of the points. At a changed point the row need not be linear, and
+the bit for a label need no longer agree with the bits required by the
+action of the group. The equation $T_sb^\emptyset=b^s$ now holds up
+to a small error. With a single letter this would do little harm.
+For a long word $w$ we have to follow $|w|$ such equations, and adding
+their errors could exceed the signal.
+
+We therefore replace approximate equality by equality of classes.
+Imagine that every reasonably accurate table is very close to one of
+finitely many centers, and that distinct centers are far apart. If
+$T_sb^v$ and $b^{sv}$ are close, they then have the \emph{same} center.
+The induced maps on centers take the center of $b^v$ exactly to that of
+$b^{sv}$, for any number of steps. In the example the centers near
+the uncorrupted tables $0,b^\emptyset,b^s$ would be mapped by $s$ as
+$b^\emptyset\mapsto b^s\mapsto0$. The work of this
+section is to prove the separation, and to show that the maps on centers
+satisfy the laws of $R$.
+
+\paragraph{Conventions for this section.}
+We first work with a directed family of nonempty finite sets $Y$
+with permutations $\tau$ for the ambient letters, respecting inverses.
+All probabilities on $Y$ are uniform. Assume \eqref{eq:expansion}
+with $\xi_i\to0$ and that every fixed word of $F_0$ moves fraction
+$o(1)$. Limits in this section refer to the directed order, so an
+eventual assertion holds at all indices above some index. We shall
+strengthen the relator assumption only for the algebraic part.
+Remainders in the next three results are uniform over all input tables.
+
+Define the mean distance and mean addition error by
+\[
+ \rho(f,f')=\E_{x\in V} d_Y(f_x,f'_x),\qquad
+ \epsilon(f)=\E_{u,v\in V}d_Y(f_{u+v},f_u+f_v).
+\]
+Then $\rho\le d_\infty\le N\rho$ and $\epsilon\le\delta$.
+Changing a table by $\rho$ changes $\epsilon$ by at most $3\rho$,
+since $u,v,u+v$ are each uniform. The use of the mean is important
+for an estimate independent of $N$ in the correction step.
+
+\subsection{Projection using the stabilizer}
+
+Put $C_\nu=(1-\sqrt{1-\nu})^{-1}$, $M=4C_\nu^2$ and
+$H_1=1+\sum_{x\ne0}|a_x|$. For a bit $b:Y\to\B$ let
+$\mathrm m(b)=\max_{g\in\Pi} d_Y(\tau_g b,b)$.
+Write $\ell(f)$ for the maximum error of the zero and unit
+transvection equations in \eqref{eq:table}.
+
+In an exact table the bit $f_{e_o}$ determines all the others. Every
+nonzero label $x$ is $a_xe_o$, so $f_x=\tau_{a_x}f_{e_o}$. The bit
+$f_{e_o}$ itself must be fixed by the letters of $\Pi$. The map $\mathcal J$
+below imposes this structure. It replaces $f_{e_o}$ by a nearby bit
+$b'$ that is almost invariant under $\Pi$, and then rebuilds the whole
+table from $b'$.
+
+The estimate \eqref{eq:move} has two constants of different kinds. The
+factor $M$ depends only on the spectral rate $\nu$, whereas $H_1$ involves
+the lengths of the words $a_x$ and hence the number of labels. When we
+improve a table, $\ell(f)$ will be $o(1)$, so the large constant does no
+harm there. Only $M$ multiplies an error that need not tend to zero.
+
+\begin{lemma}\label{lem:project}
+There is a map $\mathcal J$ on tables taking zero to zero, with
+\begin{equation}\label{eq:move}
+ d_\infty(f,\mathcal J f)\le
+ M\,\mathrm m(f_{e_o})+H_1\ell(f)+o(1).
+\end{equation}
+Every table $a$ in its image has $a_0=0$, $\ell(a)=o(1)$ and
+$d_Y(\tau_g a_x,a_x)=o(1)$ when $g\in\Sigma$ has column $j$ and
+$x_j=0$.
+\end{lemma}
+\begin{proof}
+First send each bit $b$ to a bit $b'$ minimizing
+\[
+         \max\{\mathrm m(b'),\,d_Y(b,b')-M\,\mathrm m(b)\}.
+\]
+The minimum is $o(1)$ uniformly. To prove this, lift the stabilizer
+certificate in $L_{F_0}$ and form the exceptional set as in
+Lemma~\ref{lem:partition}. It has fraction $o(1)$ by the assumption
+on $F_0$. Fix $K$ and remove the $K$-neighborhood for $\Pi$ from the
+support of $b$, obtaining $A$. Its removal changes the bit on
+fraction at most $z_K=o(1)$ for fixed $K$ and increases each
+normalized displacement by at most $2z_K$.
+
+Use the lazy average for $\Pi$ in normalized counting norm.
+Then $4E(\ind_A)\le\mathrm m(b)+2z_K$. As in the proof of
+Lemma~\ref{lem:partition}, $u=P^K\ind_A$ satisfies
+$\norm{u-\ind_A}_2^2\le C_\nu^2 E(\ind_A)$, and a level
+$\{u^2>t\}$ with $1/4\le t<1/2$ has maximum displacement at most
+$16|\Pi|(\sqrt{1-\nu})^K$. Its distance from $b$ is at most
+\[
+        z_K+16 C_\nu^2 E(\ind_A)
+        \le M\,\mathrm m(b)+(1+2M)z_K .
+\]
+First choose $K$ large, then the index large. This proves the claim
+for the minimizing rule. Zero goes to zero.
+
+Take $b=f_{e_o}$, set $(\mathcal J f)_0=0$ and
+$(\mathcal J f)_x=\tau_{a_x} b'$ for $x\ne0$. Telescoping the unit
+transvection equations proves \eqref{eq:move}. For each of the
+identities \eqref{eq:cosets} use the chosen word on $\Pi$ on the
+right. The word fixes $b'$ up to its length times $\mathrm m(b')$
+and the fixed equality fails on fraction $o(1)$ by $F_0$. This
+gives both assertions about the image. Here $H_1$ can be large.
+Only the multiplier $M$ on the stabilizer error will enter the
+contraction estimate.
+\end{proof}
+
+\subsection{Two uses of hyperplane sampling}
+
+We use the rank-one calculation familiar from the study of expansion
+on matrices and subspaces \cite{KMSa,UG}. For $t\in V^*$ put
+$\chi_t(x)=(-1)^{t(x)}$. For $D:V^2\to[0,1]$ set
+\[
+  p=\E_{u,v}D(u,v),\qquad
+  p_t=4\E_{u,v}D(u,v)\ind_{\{t(u)=t(v)=0\}}.
+\]
+For $t\ne0$, $p_t$ is the mean of $D$ on $(\ker t)^2$.
+Write $\beta_*=(2^{24}T_*^4)^{-1}$ and
+$A_*=(32768/3) C_\mu^2\beta_*$.
+
+Let $p(y)$ be the proportion of pairs of labels at which the row at
+$y$ fails to be additive. Its average over $y$ is $\epsilon(a)$. This
+average could be small because a few rows are very bad or because many
+rows are slightly bad. A slightly bad row can be decoded, so we want to
+bound the proportion of very bad rows.
+
+The argument has two parts. First, $p(y)$ hardly changes if only
+labels in a hyperplane $\{t=0\}$ are used. For most $t$ this follows from
+the second-moment bound in the lemma, and symmetry under $\GL(V)$ gives
+it for every nonzero $t$. Second, a letter $g$ of column $j$ fixes, up to
+$o(1)$, all bits with labels in the hyperplane $x_j=0$. The version
+of $p$ computed on that hyperplane is therefore invariant under $\tau_g$.
+Combining the two, $p$ is almost invariant under every letter. On an
+expanding piece an almost invariant function is almost constant.
+Its average is small, so it can seldom be large.
+
+The gain is the factor $A_*$. It can be made small enough for our
+purposes only if the number $N$ of labels is large compared with a power
+of the inverse spectral rates, as in \eqref{eq:rank}. This is why the
+rank $m$ is chosen large in Proposition~\ref{prop:cycles}. The same argument applies to the
+distance between two tables.
+
+\begin{lemma}\label{lem:tails}
+For uniform $t\in V^*$, including zero,
+$\E_t(p_t-p)^2\le9p/N$. For tables $a,b$ in the image of $\mathcal J$,
+choose one of the following formulas and use it for every $y\in Y$
+\[
+ D_y(u,v)=\ind_{\{a_{u+v}(y)\ne a_u(y)+a_v(y)\}}
+ \quad\text{or}\quad
+ D_y(u,v)=\ind_{\{a_u(y)\ne b_u(y)\}}.
+\]
+With $p(y)$ its mean and $\bar p=\E_y p(y)$, one has
+\begin{equation}\label{eq:tail}
+ \bar p\le1/64\quad\Longrightarrow\quad
+ \Prob_y[p(y)\ge1/16]\le A_*\bar p+o(1),\qquad
+ A_*\le1/2,\quad 6M A_*\le1/2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The kernel $4\ind_{\{t(u)=t(v)=0\}}-1$ is
+$\chi_t(u)+\chi_t(v)+\chi_t(u+v)$. Orthogonality follows by pairing
+functionals differing by a functional nonzero on the difference
+of two labels. Thus the mean product of the kernels for two pairs
+is the number of coincidences between their triples, counting
+multiplicities. It is nonnegative and for each first pair its mean
+over the second is $9/N$. In the expansion of $\E_t(p_t-p)^2$
+we may therefore bound the second factor $D$ by one. This proves
+the first assertion even for distributions of errors concentrated
+on dependent pairs.
+
+The unit transvections generate $\GL(V)$ by row reduction. They
+permute nonzero functionals transitively. Lemma~\ref{lem:project}
+transports each statistic by these changes of variables up to
+$o(1)$, since the words and label set are fixed and a union bound
+suffices. Thus $\E_y(p_t(y)-p(y))^2$ is the same up to $o(1)$
+for all nonzero $t$. More explicitly, if $A$ is an invertible
+change of labels and $\tau$ a fixed word implementing $A$, then
+$D_{\tau^{-1} y}(u,v)=D_y(Au,Av)$ for all $u,v$ outside an exceptional
+set of $y$ of measure $o(1)$. This transports $p_t$ to
+$p_{t\circ A^{-1}}$ and $p$ to itself. Discarding $t=0$ gives a bound of
+$18\bar p/N+o(1)$ for each such $t$.
+
+For $g\in\Sigma_+$ of column $j$ take $t(x)=x_j$. The labels used
+to compute $p_t$ all lie in $\ker t$, so $\tau_g p_t=p_t$ off a
+fraction $o(1)$. In normalized counting norms,
+\[
+ \norm{p-\tau_g p}_2^2\le72\bar p/N+o(1),\qquad
+ \norm{p^2-(\tau_g p)^2}_1\le 2\beta_*\bar p+o(1).
+\]
+The second bound uses Cauchy--Schwarz, $p^2\le p$ and
+$72/N\le\beta_*^2$ from \eqref{eq:rank}.
+
+For $1/32\le z<1/16$, the set $\{p>z\}$ has measure at most $1/2$.
+Integrate \eqref{eq:expansion} on that interval against $2z\,dz$.
+The left side is at most the sum of the last $1$-norms, and points
+with $p\ge1/16$ contribute the integral $\int_{1/32}^{1/16}2z\,dz=3/1024$ on the right. The resulting coefficient is
+\[
+     \frac{1024}{3}\,\frac{|\Sigma_+|\,2\beta_*}{h_0/2}
+       =\frac{32768}{3}C_\mu^2\beta_* .
+\]
+Finally $C_\mu,C_\nu\le2T_*$ by \eqref{eq:rank}. Hence $M\le16T_*^2$
+and $A_*\le(131072/3)T_*^2\beta_*$. Substitution and $T_*\ge1$
+give both required inequalities.
+\end{proof}
+
+\subsection{One improvement and separation}
+
+The improvement takes a table $a$ to $a'$ in two moves. Decoding
+each row to the nearest linear function, or to zero on a bad row,
+gives a table $u$ whose addition error is zero. It may violate the
+stabilizer equations, but only because of the rare bad rows. Applying
+$\mathcal J$ restores those equations. With $\epsilon=\epsilon(a)$ and
+up to $o(1)$, the costs are as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+Quantity & Bound & Reason\\
+\hline
+proportion of bad rows & $A_*\epsilon$ & Lemma~\ref{lem:tails}\\
+$\rho(a,u)$ & $(1+A_*)\epsilon$ & decoding of good and bad rows\\
+$\mathrm m(u_{e_o})$ & $2A_*\epsilon$ & either of two rows may be bad\\
+$\rho(u,a')$ & $2MA_*\epsilon\le\epsilon/6$ & Lemma~\ref{lem:project} and \eqref{eq:tail}\\
+$\epsilon(a')$ & $3\cdot\epsilon/6=\epsilon/2$ & $\epsilon(u)=0$ and three labels per test
+\end{tabular}
+\end{center}
+The factor $M$ from the stabilizer correction is thus paid for by the
+factor $A_*$ from expansion.
+
+\begin{proposition}\label{prop:improve}
+For $a$ in the image of $\mathcal J$ with $\epsilon(a)\le1/64$
+there is $a'$ in the image with
+\[
+       \epsilon(a')\le\tfrac12\epsilon(a)+o(1),\qquad
+       \rho(a,a')\le4\epsilon(a)+o(1).
+\]
+For any two tables $a,b$ in the image,
+\[
+ \rho(a,b)\le1/64\quad\Longrightarrow\quad
+ \rho(a,b)\le2(\epsilon(a)+\epsilon(b))+o(1).
+\]
+\end{proposition}
+\begin{proof}
+At each point $y$ of $Y$, write $e$ for the local addition error
+and $L(x)=(-1)^{a_x(y)}$. The binary characters are an orthonormal
+basis for uniform counting measure on $V$. With
+$\widehat L(t)=\E_x L(x)\chi_t(x)$,
+\[
+  1-2e=\E_{u,v}L(u)L(v)L(u+v)=\sum_t\widehat L(t)^3
+      \le\max_t\widehat L(t),
+\]
+by expanding the last label and using $\sum_t\widehat L(t)^2=1$.
+Hence some linear bit function is within distance $e$ of the row.
+For $e<1/16$ this function is unique, since distinct linear functions
+differ on half the labels. Use it as decoded row, and on bad rows
+($e\ge1/16$) use zero. Decoding commutes with invertible linear
+changes of labels. Moreover two good rows agreeing on a hyperplane
+decode identically there. Indeed a disagreement of linear functions
+there has mass $1/4$ in $V$, more than the sum of the two errors.
+
+Write $u$ for the decoded table. Its addition error is zero. By the
+first application of \eqref{eq:tail} the bad fraction is at most
+$A_*\epsilon(a)+o(1)$, so
+$\rho(a,u)\le(1+A_*)\epsilon(a)+o(1)$. Also $\ell(u)=o(1)$ by
+equivariance and a union bound over labels. For each $g\in\Pi$,
+the corresponding hyperplane contains $e_o$. The rows at $y$ and
+$\tau_g^{-1}y$ agree throughout this hyperplane except on a set of
+measure $o(1)$ by Lemma~\ref{lem:project} and a union bound. Unless
+either row is bad, their decodings then agree at $e_o$. Thus $\mathrm m(u_{e_o})\le2A_*\epsilon(a)+o(1)$.
+For $a'=\mathcal J u$, \eqref{eq:move} gives
+\[
+      \rho(u,a')\le2M A_*\epsilon(a)+o(1)
+                       \le\epsilon(a)/6+o(1).
+\]
+The triangle inequality and the $3$-Lipschitz bound for $\epsilon$
+give the improvement.
+
+For separation, at each point with local distance $p<1/16$ the
+distance is at most the sum of the local addition errors. Otherwise
+those errors would sum to less than $p$, both rows would be good,
+and the decoded rows would be at distance less than $2p<1/2$.
+They would coincide, contradicting the decoding distances. Bound
+all larger distances by one. Averaging and applying the second case
+of \eqref{eq:tail} gives
+\[
+        \rho(a,b)\le\epsilon(a)+\epsilon(b)+A_*\rho(a,b)+o(1),
+\]
+as required. All union bounds were over fixed finite sets.
+\end{proof}
+
+\subsection{The module in the limit}
+
+We now assume that \emph{each fixed} word in $\Omega$ moves fraction
+$o(1)$. Call a family of tables good if $\delta(f)\to0$, and identify
+families if $d_\infty(f,f')\to0$.
+
+In the example, $T_s$ acted on the span of the two tables as
+multiplication by $s$. We now show that this is a general consequence of
+the matrix identities. The proof uses only the commutator formula
+\eqref{eq:stein}. A good table is recorded by its values
+$u_1,\ldots,u_m$ on the basis labels. The product $ru$ is read off
+from the change of $u_j$ under $x_{ij}(r)$, just as the coefficient
+$\beta_i$ was read off from the change of $\alpha_j$. Associativity comes from
+multiplying two elementary matrices.
+
+\begin{proposition}\label{prop:algebra}
+The good families modulo this identification form a left $R$-module
+under pointwise addition, with the letter actions induced by
+\eqref{eq:step}. In particular each $T_s$ preserves goodness, and
+on good families the two sides of every fixed law of $R$ have
+distance tending to zero.
+\end{proposition}
+\begin{proof}
+Take the binary vector space
+\[
+   U=\prod_i \B^{Y_i}\big/\{(b_i):d_{Y_i}(b_i,0)\to0\}.
+\]
+Permutations preserve distance and act linearly. A word moving
+fraction $o(1)$ acts trivially on $U$. Thus the action factors
+through the subgroup of padded matrices generated by the ambient
+names. Indeed $\Omega$ is the kernel of evaluation of words in
+those matrices, and every member acts trivially on $U$.
+In particular every elementary matrix $x_{ij}(r)$, $r\in R$, acts
+on $U$ by \eqref{eq:stein} and generation. Denote that operator by
+$X_{ij}(r)$.
+
+A table family gives an element of $U^V$, and equality there is
+precisely identification, by finiteness of $V$. Goodness says
+exactly that \eqref{eq:table} holds in $U$. Such an element is the
+linear extension to $V$ of a tuple $(u_i)_{i=1}^m$ in $U$ satisfying
+\begin{equation}\label{eq:compatible}
+ X_{lk}(r)u_i=u_i\quad(k\ne i,\ r\in R),\qquad
+ X_{ij}(1)u_j=u_j+u_i .
+\end{equation}
+As usual all displayed roots are off diagonal. Indeed the prescribed
+unit action gives the second equation. For the first, transport $u_o$
+by $a_{e_i}$ and use \eqref{eq:cosets} and the stabilizer tests.
+This handles the coefficient names. For fixed $i$ the coefficients
+giving the first equation for all allowed roots are closed under
+addition, and under multiplication by \eqref{eq:stein} using an
+intermediate index outside $\{l,k,i\}$. They therefore exhaust $R$.
+Conversely \eqref{eq:compatible} gives the unit action on each basis
+vector and fixes $u_o$ as required. Every such tuple has table
+representatives by the definition of $U$.
+
+For $r\in R$ put
+\[
+                v_i(r)=(X_{ij}(r)-I)u_j,\qquad j\ne i .
+\]
+For $i,j,k$ distinct apply
+$X_{ij}(r)X_{jk}(1)=X_{ik}(r)X_{jk}(1)X_{ij}(r)$ to $u_k$.
+The left side gives $u_k+X_{ij}(r)u_j$, the right
+$X_{ik}(r)u_k+u_j$. Hence the definition is independent of $j$.
+If $k\ne i$, choose $j$ outside $\{l,k,i\}$. Then $X_{lk}(s)$
+commutes with $X_{ij}(r)$ and fixes $u_j$, so it fixes $v_i(r)$.
+
+For $k\ne i$, take $j$ outside $\{k,i\}$ and apply
+$X_{ki}(s)X_{ij}(r)=X_{kj}(sr)X_{ij}(r)X_{ki}(s)$ to $u_j$.
+Using the preceding fixed-vector calculation yields
+\[
+          X_{ki}(s)v_i(r)=v_i(r)+v_k(sr).
+\]
+With $s=1$ this proves the remaining compatibility condition.
+For general $s$ it proves $s(ru)=(sr)u$ if $ru$ denotes the tuple
+$v(r)$. Root additivity gives $(r+s)u=ru+su$, since $X_{ij}(r)$
+fixes $v_i(s)$. The formula is linear in $u$, and $1u=u$ by
+\eqref{eq:compatible}. This is a left module. Linear extension of
+the formula for a letter is exactly \eqref{eq:step}.
+\end{proof}
+
+\subsection{Exact transitions on a finite set}
+
+The preceding module need not be finite. We use the clustering
+principle of Kun and Thom \cite[\S4]{KT} twice, first for mean
+addition error, then for the maximum defect. Only the fixed
+monomial laws have to descend to the finite sets.
+
+Two selections are needed because the two natural errors have
+different advantages. Improvement and separation are proved for the
+mean error $\epsilon$, where the constants do not depend on the number
+of labels. The module laws and the edge conditions are stated for the
+maximum defect $\delta$. The first selection shows that every table of
+moderately small $\delta$ is close to one with $\delta=o(1)$.
+It also shows that two families with $\delta=o(1)$ are eventually either
+at distance $o(1)$ or at distance at least a fixed constant. The second selection uses this to choose centers for $\delta$ and
+$d_\infty$. Two centers at distance $o(1)$ must eventually be equal, so
+every identity that holds up to $o(1)$ on centers eventually holds
+exactly.
+
+\begin{proposition}\label{prop:clusters}
+Keep the assumptions of Proposition~\ref{prop:algebra}. Let $w_i$
+be arbitrary words, with tables $b^v$ on $Y_i$ for their suffixes.
+Suppose that, eventually, all table defects and all edge distances
+$d_\infty(T_s b^v,b^{sv})$ are at most $\eta_i\ge0$, where
+$\eta_i\to0$, and $d_\infty(b^{w_i},0)$ is bounded below by a fixed
+positive number. Eventually $w_i$ is detected by a finite left
+$R$-module.
+\end{proposition}
+\begin{proof}
+In a finite metric space with error function $E$, cutoff $a$ and
+separation $r$, scan points with $E\le a$ in order of increasing
+error. Retain each unless a previously retained point is within
+distance strictly less than $r$. Map each scanned point to such a
+representative, or to itself if retained. Its error does not increase.
+Use any representative for the rest. Both applications include zero
+among the scanned points.
+
+\emph{First selection.}
+Use the image of $\mathcal J$, distance $\rho$, $E=\epsilon$,
+$a=10^{-4}$ and $r=1/64$. Take a common nonnegative remainder
+$\sigma_i\to0$ in Proposition~\ref{prop:improve}, weakening the
+separation multiplier $2$ to $3$. Eventually $\sigma_i\le a/2$ and
+$12a+2\sigma_i<r$. On scanned points distance less than $r$ is
+transitive, since each of two such distances is at most
+$6a+\sigma_i$. Each scanned point $x$ is within $6\epsilon(x)+\sigma_i$
+of its representative, by the same estimate and the ordering.
+For a retained $x$, the improvement $x'$ is scanned and lies within
+$r$ of $x$. Its representative is therefore $x$, by transitivity and
+separation. Consequently
+$\epsilon(x)\le\epsilon(x')\le\epsilon(x)/2+\sigma_i$.
+Every representative has mean error at most $2\sigma_i$.
+
+Write $R_i f$ for this first selection applied to $\mathcal J f$.
+For a fixed $K_1\ge1$ we have uniformly
+\[
+ \begin{aligned}
+ d_\infty(f,\mathcal J f),\ \epsilon(\mathcal J f)
+       &\le K_1\delta(f)+o(1),\\
+ \delta(x)&\le N^2\epsilon(x)+o(1)\qquad(x\in\operatorname{im}\mathcal J).
+ \end{aligned}
+\]
+The first line follows from \eqref{eq:move} and the mean error
+bound under changes. The second uses Lemma~\ref{lem:project} and
+the $N^2$ addition tests. Choose
+$\theta=\min\{a/(2K_1),r/(20(1+6N)K_1)\}$. Eventually for every
+$\delta(f)\le\theta$ the point $\mathcal J f$ is scanned and
+$d_\infty\le N\rho$ gives
+\[
+       \delta(R_i f)=o(1),\qquad
+       d_\infty(f,R_i f)\le (1+6N)K_1\delta(f)+o(1)<r/10.
+\]
+In particular good families move by $o(1)$. Two good families at
+eventual distance $d_\infty<r/2$ therefore have the same first
+representative eventually, by $\rho$-separation. Their own distance
+tends to zero.
+
+\emph{Second selection.}
+Use all tables, distance $d_\infty$, $E=\delta$, cutoff $\theta$
+and separation $r/2$. Denote the selected set by $Q_i$ and the
+rounding map by $\pi_i$. Good families round to good families by
+the ordering. Their distance to the rounded family tends to zero
+by the last conclusion of the first selection. Also every family
+$x_i\in Q_i$ is good. Indeed $R_i x_i$ is good and within $r/10$
+eventually, so $\pi_i(R_i x_i)=x_i$ eventually by separation.
+
+On $Q_i$ take base point $\pi_i(0)$ and maps
+$S_s x=\pi_i(T_s x)$. On any family of representatives, evaluation
+of any \emph{fixed} word by these maps differs by $o(1)$ from
+evaluation by the original maps. Induct on the word using
+Proposition~\ref{prop:algebra}, the Lipschitz bound for $T_s$ and
+the rounding estimate for good families. Thus the two evaluations
+of each law on representatives, using the base point for a zero
+right side, are at distance $o(1)$ and eventually equal by separation.
+The maps fix the base point eventually by the same reasoning since
+$T_s0=0$. This holds on all representatives simultaneously. Otherwise
+choose a violating representative wherever possible and the base
+point elsewhere to contradict the assertion for that family.
+The lists of laws and letters are finite.
+
+\emph{All edges at once.}
+Fix $s$. For any choice of $x_i,y_i$ with
+\[
+ \delta(x_i),\ \delta(y_i),\ d_\infty(T_s x_i,y_i)\le\eta_i
+\]
+the families are good and the same argument gives
+$S_s\pi_i(x_i)=\pi_i(y_i)$ eventually. Choose a violating pair
+wherever possible, defaulting to $(0,0)$. Hence eventually the
+identity holds on every such pair and for all letters. At each
+of these indices we can induct by exact equalities along the
+entire suffix chain, obtaining
+\[
+            S_{w_i}\pi_i(b^\emptyset)=\pi_i(b^{w_i}).
+\]
+The right side differs from the base point eventually by the
+signal and vanishing movement of both good families. Thus a finite
+pointed action detects the word. Lemma~\ref{lem:linear} completes
+the proof.
+\end{proof}
+
+\subsection{Fixing the relators before the word}
+
+So far every fixed true word of $\Omega$ was allowed to enter the
+argument, with an error tending to zero. A game can test only finitely
+many of them, and they must be chosen before the program is known. The
+next proposition makes this change of quantifiers. If every finite list
+failed for some word, we could take the failures along the directed
+family of all finite lists. In the limit every true word would be
+satisfied, and Proposition~\ref{prop:clusters} would give a contradiction.
+That proposition allows the words $w_i$ to vary without restriction,
+which is essential here.
+
+\begin{proposition}\label{prop:finite}
+There are a finite $F$, $F_0\subseteq F\subseteq\Omega$, and a number
+$\eta>0$ with the following property for \emph{every} word $w$.
+Suppose a nonempty finite set with ambient permutations satisfies
+\eqref{eq:expansion} with error at most $\eta$, each word of $F$
+moves fraction at most $\eta$, all suffix table defects and edge
+distances are at most $\eta$, and $d_\infty(b^w,0)\ge1/8$. Then
+a finite left $R$-module detects $w$.
+
+With this same $F$, any sequence of $\eps_i$-solutions as in
+\S\ref{sec:transfer} yields finite detecting modules for $\UU$-many
+indices.
+\end{proposition}
+\begin{proof}
+Direct the pairs $(n,D)$, where $n\in\N$ and $D$ is a finite subset
+of $\Omega$, by increasing $n$ and inclusion. If the first assertion
+fails, for every pair choose a counterexample for $F_0\cup D$
+and tolerance $1/(n+1)$. Every fixed word of $\Omega$ eventually
+belongs to the tested set and its moved fraction tends to zero.
+The expansion rate is unchanged. Proposition~\ref{prop:clusters}
+forces detection eventually, a contradiction even though both the
+finite set of points and the word can vary with the pair.
+
+Retain this finite $F$. The ambient sum of squares passes to $L_F$
+under the quotient map with exactly the old $\mu$. The projection
+estimate already used the stabilizer identity over $L_{F_0}$. Apply
+Proposition~\ref{prop:piece} and then the fixed tolerance just proved.
+The signal there implies the required maximum distance. This proves
+the second assertion.
+\end{proof}
+
+All group data can now be held fixed in Proposition~\ref{prop:compiler}.
+Choosing a finite list of finite words by existence is legitimate
+for a computability assertion. The argument gives no procedure for
+recognizing when an enumeration has found a sufficient list.

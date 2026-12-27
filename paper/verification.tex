@@ -1,0 +1,69 @@
+\section{Verification record}\label{app:verification}
+
+The Lean proof is in the repository
+\begin{center}
+\url{https://github.com/jalex-stark/mipstar-finite-modules}.
+\end{center}
+This appendix describes revision \texttt{23a38ba}, with Lean 4.28.0 and
+Mathlib v4.28.0.
+
+\paragraph{Statements.}
+The file \texttt{Statements.lean} contains the three main theorems with
+their statements written out.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+Result & Lean theorem & Proved by\\[2pt]
+Theorem~\ref{thm:main} & \texttt{halting\_reduction} &
+ \texttt{FiniteModules.stageB\_perfect}\\
+Theorem~\ref{thm:efficient} & \texttt{efficient\_verifier} &
+ \texttt{FiniteModules.Poly.halting\_verifier}\\
+Theorem~\ref{thm:class} & \texttt{mipstar\_eq\_re} &
+ \texttt{FiniteModules.Poly.mipstar\_eq\_re}
+\end{tabular}
+\end{center}
+In the second, the program is given by the binary digits of its code,
+least significant first. A reader who wants to rely on the theorems
+should check these statements and the definitions they use. The
+\texttt{README} lists where to find the definitions of games,
+strategies, values, verifiers and polynomial time.
+
+\paragraph{Sources.}
+The directory \texttt{Internality} is ported from the formalization of
+Gao, Yu and Zhi \cite{GYZ}, at revision
+\begin{center}
+\texttt{714041680d5a7125d0f475d63241e433fce65713},
+\end{center}
+as are some of the matrix lemmas in \texttt{Support}. The directory
+\texttt{LeanMipstar} holds the parts used here of a larger project of
+the author, which also contains a proof of $\MIP=\RE$ by compression.
+It includes the definitions of games and verifiers, the proof of
+anchored repetition, and the theory of polynomial-time machines. The
+proof by compression is not in the repository.
+
+\paragraph{Checks.}
+A fresh clone builds completely, with a newly downloaded Mathlib. The
+build also confirms that each of the three theorems depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. A second program collects every declaration that a
+theorem depends on outside the standard libraries, rejects axioms and
+unsafe or partial declarations among them, and sends them through the
+Lean kernel again. All three theorems passed.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+Lean theorem & Declarations & Of these, theorems & Modules\\[2pt]
+\texttt{halting\_reduction} & 9,648 & 7,452 & 775\\
+\texttt{efficient\_verifier} & 10,573 & 8,123 & 810\\
+\texttt{mipstar\_eq\_re} & 10,825 & 8,312 & 820
+\end{tabular}
+\end{center}
+
+\paragraph{Reproduction.}
+With \texttt{elan} installed, run the following from the root of the
+repository.
+\begin{verbatim}
+lake exe cache get
+lake build
+scripts/check.sh
+\end{verbatim}
+The last command repeats the check by the kernel and needs about 9\,GB
+of memory.

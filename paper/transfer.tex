@@ -1,0 +1,615 @@
+\section{Transferring all suffixes to one expanding piece}\label{sec:transfer}
+
+We start with approximate matrix solutions whose dimensions are not
+bounded. We end with a finite set $Y$ on which the ambient letters act
+by permutations, and with tables of bits on $Y$, one for each suffix.
+There are three steps. Internality provides finite-dimensional
+algebras whose minimal central projections serve as points. The
+ambient letters nearly permute these points. Expansion then lets us
+cut the points into pieces, and one piece supports every table
+simultaneously. The result is Proposition~\ref{prop:piece}.
+
+The main difficulty is that the number of suffixes can grow along the
+sequence. An error that merely tends to zero may not be multiplied by
+that number, whereas a rapid error may.
+
+\subsection{The picture for an exact solution}\label{sec:exactpicture}
+
+Suppose first that all the equations of \S\ref{sec:shears} hold exactly.
+Nothing in this subsection is used in the proofs, but every object
+below approximates one that appears here.
+
+\paragraph{Points.}
+Let $\mathcal C$ be the algebra of matrices commuting with every
+$W_\lambda$. It is a direct sum of full matrix algebras, up to
+multiplicity, and we call its minimal central projections $E_a$ the
+atoms. The matrices $Z_{v,x}$ are words in the $W_\lambda$ and commute
+with all of them by \eqref{eq:add}. They therefore belong to the center
+of $\mathcal C$. Since they are reflections,
+\[
+       Z_{v,x}=\sum_a (-1)^{b^v_x(a)}E_a
+\]
+for some bits $b^v_x(a)$. Thus a matrix of unknown size has been
+replaced by a function on the finite set of atoms.
+
+\paragraph{Permutations.}
+By \eqref{eq:normal}, conjugation by $U_g$ or its inverse takes each
+$W_\lambda$ to a word in the same letters. It therefore preserves
+$\mathcal C$ and permutes its atoms. Write $\tau_g$ for this
+permutation, acting on functions by $(\tau_g f)(a)=f(\tau_g^{-1}a)$.
+Atoms in one orbit have equal trace.
+
+\paragraph{Tables.}
+Fix a suffix $v$. The equation $Z_{v,x+y}=Z_{v,x}Z_{v,y}$ says that at
+each atom $a$ the map $x\mapsto b^v_x(a)$ is a linear function on $V$.
+We call this function the \emph{row} at $a$. The collection of all the
+bits is the \emph{table} $b^v$. The adjacent equation
+\eqref{eq:adj} becomes
+\[
+      b^{sv}_{e_i}=(\tau_{ij}(s)-1)\,b^v_{e_j},\qquad j=j(i),
+\]
+with binary subtraction. Hence the table of $sv$ is determined by the
+table of $v$, by a rule depending only on $s$. This rule is the map
+$T_s$ in \eqref{eq:step}. The negative equation \eqref{eq:anti} gives
+$Z_{w,e_o}$ trace zero, so $b^w_{e_o}$ equals one on half of the total
+weight. The table of the full word is therefore not zero.
+
+\paragraph{A worked example.}
+Take one letter $s$, the ring $\mathcal B=\B[s]/(s^2)$ and the word
+$w=s$. Its suffixes are $\emptyset$ and $s$. For this illustration
+keep only the last-column shears of the auxiliary group. They
+form the additive group $\mathcal B^m$, so in its regular representation
+the atoms are the characters of $\mathcal B^m$, that is, the linear
+functionals $\psi:\mathcal B^m\to\B$. Describe $\psi$ by bits
+$\alpha_i,\beta_i$ for $1\le i\le m$, where
+\[
+     \psi\Big(\sum_i (p_i+q_i s)e_i\Big)=\sum_i(\alpha_i p_i+\beta_i q_i).
+\]
+The shear for the suffix $v$ and label $x$ is translation by the column
+$\sum_i x_i v e_i$, so its bit at $\psi$ is the value of $\psi$ there.
+This gives
+\[
+   b^\emptyset_x(\psi)=\sum_i x_i\alpha_i,\qquad
+   b^{s}_x(\psi)=\sum_i x_i\beta_i .
+\]
+Both rows are linear in $x$. An ambient matrix $g$ acts by
+$(\tau_g f)(\psi)=f(\psi\circ g)$. For $g=x_{ij}(s)$ we have
+$g e_j=e_j+s e_i$ and $g(s e_j)=s e_j$, since $s^2=0$. Composition with
+$g$ thus replaces $\alpha_j$ by $\alpha_j+\beta_i$ and leaves
+$\beta_j$ unchanged. The two steps are
+\[
+ (\tau_{ij}(s)-1)b^\emptyset_{e_j}=\beta_i=b^s_{e_i},\qquad
+ (\tau_{ij}(s)-1)b^s_{e_j}=0 .
+\]
+So $T_s$ takes $b^\emptyset$ to $b^s$ and $b^s$ to zero. The two tables
+span a copy of the module $\B[s]/(s^2)$, and the word $s$ is detected
+because $b^s\ne0$. The rest of the proof has to recover this
+structure from data that are only approximately correct.
+
+\paragraph{What changes for approximate solutions.}
+Three features of the exact picture are lost. An algebra commuting
+exactly with the $W_\lambda$ may be far too small, so we need internality to
+supply the right algebras. Conjugation only nearly permutes the atoms,
+and different atoms may have different weights. Finally, each test may
+fail at some atoms, and the bad atoms may depend on the suffix. The three
+subsections below deal with these points in turn.
+
+\subsection*{Setting}
+
+Fix $F_0\subseteq F\subseteq\Omega$ finite and use the constants of
+Proposition~\ref{prop:cycles}. Consider a sequence of words and
+$\eps_i$-solutions as in Proposition~\ref{prop:compiler}, with
+$\eps_i$ rapid at a diverging scale $k_i$ bounding the counts and
+lengths there. Take a free ultrafilter $\UU$ on $\N$. Thus a subset of indices
+is large if it belongs to $\UU$, every cofinite set is large and
+exactly one of any set and its complement is large. Throughout
+this section limits and eventual assertions are along $\UU$.
+We suppress the sequence index when possible. We shall keep the distinction between rapid
+errors and $o(1)$ even after passing to this filter.
+
+\subsection{The relative commutant and the center}
+
+For a nonempty fixed finite index set $D$ and a tuple of unitaries
+$g=(g_s)_{s\in D}$ write
+$\mathcal E_g(X)=\sum_s Q(Xg_s-g_sX)$.
+Recall that the tracial matrix ultraproduct is the algebra of
+uniformly operator-bounded sequences modulo sequences of $2$-norm
+tending to zero along $\UU$. Its trace is the ultralimit of the normalized traces.
+For the unitaries represented by the tuple, the relative commutant
+is the subalgebra of all elements commuting with them.
+We use the following form of the internality theorem.
+
+\begin{theorem}[Alekseev, Liu and Thom {\cite[Theorem B]{ALT}}]\label{thm:alt}
+For any free $\UU$ on $\N$, take positive matrix sizes $n_i$ and
+tuples $g_i$ of unitaries in $M_{n_i}(\C)$ indexed by $D$.
+Suppose there is a constant $C\ge0$ such that for every sequence
+of contractions $X_i$ there are contractions $Y_i$ with
+\[
+ \lim_{\UU}\mathcal E_{g_i}(Y_i)=0,\qquad
+ \lim_{\UU} Q(X_i-Y_i)\le C\lim_{\UU}\mathcal E_{g_i}(X_i).
+\]
+There are unital $*$-subalgebras $\AAc_i\subseteq M_{n_i}(\C)$
+such that for every sequence of contractions $X_i$,
+\[
+ \lim_{\UU}\mathcal E_{g_i}(X_i)=0
+ \quad\Longleftrightarrow\quad
+ \lim_{\UU}Q(X_i-Y_i)=0\ \text{for some uniformly bounded }Y_i\in\AAc_i .
+\]
+Here boundedness is in operator norm.
+\end{theorem}
+
+\begin{proof}[Sketch of the internality argument]
+The hypothesis bounds distance squared to the relative commutant by
+$C$ times commutator energy. Scale to bounded representatives and
+pass by density to the trace Hilbert space. The orthogonal projection
+to the commutant minimizes distance, so the lazy symmetrized
+conjugation operator has spectral gap at least
+$\min(1/2,1/(4|D|(C+1)))$ off that subspace. Its quadratic form for
+the Laplacian is $\mathcal E_g/(4|D|)$, since we average
+conjugations by the tuple and by its adjoints with equal weights.
+
+We recall the two substantial steps of \cite[\S\S2--5]{ALT}.
+The lifting theorem improves projections of small energy by smoothing
+and cutting, orthogonalizes them and uses minimum ranks to obtain
+expanding corners. After pruning and a small perturbation of two
+copies of each unitary lift, these corners form invariant partitions. Slowly growing
+powers of the resulting Markov maps still induce the trace-preserving
+conditional expectation onto the relative commutant. Indeed the
+gap makes the powers Cauchy in $2\to2$ norm in the limit. For
+any two fixed powers their difference in operator norm to $2$-norm
+at the coordinates has ultralimit bounded by this $2\to2$ estimate,
+by choosing maximizing contractions. Diagonalize over the pairs of
+powers, increasing the exponent slowly enough to keep the accumulated
+edit negligible. These maps
+are bimodular over the span of the partition projections and mix
+to the scalar expectation on each diagonal corner with uniform
+$2\to2$ error tending to zero, by the gap on the corners.
+
+For reconstruction, the maps also have idempotence defect tending to
+zero from operator norm to $2$-norm, by testing arbitrary bounded
+sequences. On rectangular corners the Schwarz inequality and diagonal
+mixing force nearly fixed directions to be close to multiples of
+partial isometries between blocks of nearly equal rank. The
+reconstruction groups compatible blocks, trims ranks and chooses
+matrix units so that expectation onto the resulting algebra
+approximates the maps in that same mixed norm. Hence the two induced
+expectations agree. Equality of their ranges is the stated
+equivalence. The proof used here is formalized via the work of Gao,
+Yu and Zhi \cite{GYZ}, including both lifting and reconstruction.
+Appendices~\ref{app:correspondence} and~\ref{app:verification}
+locate it.
+\end{proof}
+
+Use $g_\lambda=W_\lambda$, $\lambda\in\Lambda$, and write
+$\mathcal E=\mathcal E_g$. Coordinatewise exact commutants can be too small. For example, $\diag(1,\exp(\mathrm i\,2^{-i}))$ tends
+to the identity, while its exact commutant consists of diagonal
+matrices and stays at distance one from the coordinate swap.
+
+\paragraph{Why the next lemma allows arbitrary choices.}
+We shall need one piece on which \emph{every} suffix behaves well.
+Suppose that instance $u$ of some test fails on a fraction $a_{lu}$ of
+piece $l$, and that piece $l$ has weight $t_l$. It is not enough to
+know that $\sum_l t_l a_{lu}$ is small for each $u$, since the worst
+suffix may vary from piece to piece and there may be many suffixes.
+We need the maximum over $u$ inside the sum. The elementary identity
+\[
+       \sum_l t_l\max_u a_{lu}=\max_{u(\cdot)}\sum_l t_l a_{l,u(l)}
+\]
+reduces this to a bound for one arbitrary choice $u(l)$ on each piece,
+provided the bound does not depend on the choice. The lemma
+supplies such bounds. It treats the matrix $B$ that uses the word
+$Z_{j(l)}$ on the $l$th block, for an arbitrary function $j$, and
+shows that $B$ is close to a sum of signs times atoms. The sign at each
+atom is fixed in advance, separately for each word, and does not
+depend on the partition or on $j$.
+
+\begin{lemma}\label{lem:simultaneous}
+There are algebras $\AAc_i$ as in Theorem~\ref{thm:alt}. Write
+$(E_a)$ for the minimal central projections of $\AAc_i$, called
+atoms. They are orthogonal with sum $1$. Give atom $a$ weight
+$w_a=\tr E_a>0$. Index the words $Z_{v,x}$ by $j$ and denote their
+unitaries by $Z_j$. Give each atom $a$ the sign
+$s_j(a)=\operatorname{sgn}\Re\tr(E_a Z_j)$ with positive ties.
+For any partition of the atoms with projection sums $p_l$ and
+any choice of an index $j(l)$ on each part, put
+\[
+ B=\sum_l p_l Z_{j(l)}p_l,\qquad
+ S_B=\sum_l\sum_{a\in l}s_{j(l)}(a)E_a.
+\]
+Uniformly in both the partition and the choices,
+\begin{equation}\label{eq:leak}
+ \sum_l Q(p_l Z_{j(l)}-Z_{j(l)}p_l)=o(1),\qquad
+ Q(B-S_B)=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Smoothing.}
+For a symmetric list of orthogonal operators, its lazy average $P$
+is half the identity plus half their mean. Put $D=1-P$,
+$E(X)=\ip{X}{DX}$. Both $P,D$ lie between zero and one, and
+\begin{equation}\label{eq:drop}
+ E(PX)+\norm{DX}^2\le E(X),\qquad \norm{DX}^2\le E(X),
+\end{equation}
+by $D^3\le D^2\le D$. Apply this to the conjugations by $W_\lambda$
+on the real trace Hilbert space. Here $E(X)=\mathcal E(X)/(4|\Lambda|)$.
+For contractions the auxiliary certificate, at $\kappa=1/(4h)$,
+gives
+\begin{equation}\label{eq:approx}
+     \norm{DX}_2^2\ge\kappa E(X)-\delta,\qquad \delta=O(\eps_i).
+\end{equation}
+
+Indeed, lift the finitely many squares to the real algebra of the free
+group and subtract them from $D^2-\kappa D$ there. The coefficients
+of the residual sum to zero in each fiber of the quotient map.
+Two words in a fiber differ by a fixed finite product of conjugates
+of defining relators or their inverses. Each such factor moves a
+contraction by at most $2\eps_i$ in $2$-norm under conjugation.
+Telescoping is legitimate since each intermediate conjugation is
+isometric and preserves contractions. This bounds the residual
+quadratic form by a fixed multiple of $\eps_i$, while the lifted
+squares are positive.
+
+Put $\Psi=P^k$ for $k=k_i$ and put $C=2/(1-\sqrt{1-\kappa})^2$.
+Iteration gives $E(P^tX)\le(1-\kappa)^t E(X)+\delta/\kappa$.
+Sum the square roots of these bounds for the step lengths, then
+square. Uniformly on contractions,
+\begin{equation}\label{eq:heat}
+ Q(X-\Psi X)\le C\mathcal E(X)+2k^2\delta/\kappa,\qquad
+ \mathcal E(\Psi X)\le b_i=4|\Lambda|((1-\kappa)^k+\delta/\kappa).
+\end{equation}
+Both additive errors are rapid. Theorem~\ref{thm:alt} applies with
+$Y=\Psi X$, which is still a contraction.
+
+\emph{A uniform center estimate.}
+Write $\mathcal V$ for the unitaries of $\AAc_i$ and
+$\theta_i=\sup_{v\in\mathcal V}\mathcal E(v)$. The two directions
+of internality give
+\[
+ \theta_i=o(1),\qquad
+ d_i=\sup_{\norm X_{\op}\le1}
+       \big(\dist_2(X,\AAc_i)^2-C\mathcal E(X)\big)=o(1).
+\]
+Indeed any sequence in $\mathcal V$ represents a commutant element.
+For the second assertion $\Psi X$ is at distance $o(1)$ from
+$\AAc_i$ for any sequence of contractions $X$. Apply \eqref{eq:heat}
+and the triangle inequality. Choosing maximizers at each coordinate
+proves uniformity.
+
+Let $\Re X=(X+X^*)/2$, and denote distance squared from $\Re X$
+to the self-adjoint center by $V_i(X)$. For every contraction,
+\begin{equation}\label{eq:center}
+ V_i(X)\le d_i+C\mathcal E(X)+\sup_{v\in\mathcal V}Q(vX-Xv).
+\end{equation}
+To see this, call the last supremum $R_0$. Among matrices $Y$
+satisfying $Q(vY-Xv)\le R_0$ for every $v\in\mathcal V$ take the
+one of least $2$-norm. The set is closed, convex, contains $X$ and
+is stable under conjugation by $u\in\mathcal V$ by replacing $v$
+by $vu$. Uniqueness gives
+$Y\in\AAc_i'$ since the unitaries span $\AAc_i$, and $Q(X-Y)\le R_0$.
+The orthogonal projection $Z$ of $Y$ onto $\AAc_i$ is also fixed,
+hence central. For $W$ nearest to $X$ in $\AAc_i$, orthogonality
+of $Y-Z$ to $W-Z$ gives
+\[
+ Q(X-Z)=Q(X-W)+Q(X-Y)-Q((X-Y)-(W-Z)).
+\]
+Taking real parts proves \eqref{eq:center}.
+
+\emph{Arbitrary choices of words.}
+Let $a_i=C\theta_i+2k^2\delta/\kappa=o(1)$ and $q_l=\Psi p_l$.
+Apply \eqref{eq:heat} to all signed sums of the $p_l$, which are in
+$\mathcal V$. Averaging independent uniform signs kills the cross
+terms and gives
+\[
+ \sum_l Q(p_l-q_l)\le a_i,\qquad \sum_l\mathcal E(q_l)\le b_i.
+\]
+Telescoping along each selected word of length at most $k$ gives
+the first bound of \eqref{eq:leak}, with upper bound
+$8a_i+2k^2 b_i$. In particular $B$ is a contraction and
+$1-Q(B)=\sum_l Q((1-p_l)Z_{j(l)}p_l)=o(1)$.
+
+For arbitrary matrices $Y_j$ we have
+$\sum_l Q(p_lY_{j(l)}p_l)\le\sum_j Q(Y_j)$ by grouping equal
+indices and using orthogonality. For a contraction $X$ the product
+rule therefore gives
+\begin{equation}\label{eq:product}
+ Q(XB-BX)\le 8\sum_l Q(Xp_l-p_lX)
+                  +2\sum_j Q(XZ_j-Z_jX).
+\end{equation}
+Indeed the two outside terms have orthogonal right or left supports
+respectively and the middle term uses the grouping inequality.
+Take $X=W_\lambda$ and sum. Averaging the signed sums again bounds
+the first contribution by $8\theta_i$. The second is at most
+$2k\eps_i$. For $v\in\mathcal V$ take instead $X=\Psi v$.
+Since $v$ commutes with all $p_l$, the first sum without its factor
+is at most $4Q(X-v)\le4a_i$. The second sum is at most $k^3 b_i$
+by telescoping. Replacing $X$ by $v$ now gives
+$Q(vB-Bv)\le72a_i+4k^3 b_i$. Thus \eqref{eq:center} gives
+$V_i(B)=o(1)$. Crucially the growing factors multiply rapid errors.
+
+Finally, for $z_a=\Re\tr(E_a B)$ we have $|z_a|\le w_a$ and
+\[
+ V_i(B)=Q(B)-\tfrac14Q(B^*-B)-\sum_a z_a^2/w_a .
+\]
+The sign of $z_a$ is exactly the predetermined sign at $a$ since
+compression preserves that trace. Hence
+\[
+ Q(B-S_B)=Q(B)+1-2\sum_a|z_a|
+     \le 1-Q(B)+2V_i(B)+\tfrac12 Q(B^*-B).
+\]
+Grouping by word gives $Q(B^*-B)\le
+\sum_j Q(Z_j^2-1)\le k\eps_i$, proving~\eqref{eq:leak}.
+\end{proof}
+
+\subsection{Permutations and expansion}
+
+Write $\Sigma_+$ for the positive ambient list. For a scalar sign
+function $u$ on the atoms write $S(u)=\sum_a u(a)E_a$.
+
+In the exact picture a conjugation permutes the atoms. Here
+$U_gE_aU_g^*$ is only approximately a sum of atoms. The proof below
+considers the nonnegative matrix
+$p_{ab}=\tr(E_bU_gE_aU_g^*)$. Its row and column sums are the weights of
+the atoms. Closeness of $U_gSU_g^*$ to a central sign, for every
+central sign $S$, forces almost all the mass of each typical row and
+column onto a single entry. These entries define the
+permutation. Rounding the logarithms of the weights then groups the
+atoms into bins of nearly equal weight, so that weighted and counting
+statements can be exchanged.
+
+\begin{lemma}\label{lem:match}
+There are permutations $\sigma_g$ of the atoms, with formal inverses
+acting by the inverses, and a common partition into bins on each
+of which $\max w_a/\min w_a=1+o(1)$ uniformly. The permutations
+preserve the bins, and uniformly in sign functions
+\[
+       Q\big(U_g S(u) U_g^*- S(u\circ\sigma_g^{-1})\big)=o(1)
+       \qquad(g\in\Sigma).
+\]
+Every relator in $F$ moves weight $o(1)$.
+\end{lemma}
+\begin{proof}
+Let $l_0$ bound all lengths in \eqref{eq:normal}. For $U=U_g$ and
+$v\in\mathcal V$ the energies of $UvU^*$ and $U^*vU$ are bounded by
+$t=|\Lambda|(8\eps_i+2l_0^2\theta_i)=o(1)$. Indeed replacing
+$U^*W_\lambda U$ by the specified word in a commutator costs
+$2\sqrt{\eps_i}$ in norm, then one telescopes. Both orientations
+are tested. For a central sign $S$ and $X=USU^*$, approximate
+$U^*vU$ by an element of $\AAc_i$ within squared distance
+$d_i+Ct$. This element commutes with $S$, so
+$Q(vX-Xv)\le4(d_i+Ct)$. By \eqref{eq:center} and sign rounding,
+$X$ is within squared distance $10(d_i+Ct)$ of a central sign.
+
+Put $p_{ab}=\tr(E_b U E_a U^*)=Q(E_b U E_a)$, with marginals $w_a,w_b$.
+For real functions $u,v$ the squared discrepancy is
+\[
+ Q(US(u)-S(v)U)=\sum_{a,b}p_{ab}|u(a)-v(b)|^2 .
+\]
+Minimize over $v$ by conditional averages, then average independent
+signs $u(a)$. The result
+$\sum_b w_b(1-\sum_a(p_{ab}/w_b)^2)$ is $o(1)$ by the sign estimate.
+The largest probability dominates the sum of the squared probabilities.
+Thus choosing one maximum per column misses mass $o(1)$, and applying
+the same argument to $U^*$ gives the row assertion. Keep the mutually
+chosen entries. These form a partial matching of mass $1-o(1)$.
+Along it $\sum |w_a-w_b|=o(1)$ since each difference is bounded by
+$w_a+w_b-2p_{ab}$.
+
+For all $g\in\Sigma_+$ use one translated grid of width $\lambda>0$
+on the $\log w_a$ axis. Under uniform translation an edge is cut with
+probability at most $|\log w_a-\log w_b|/\lambda$. Its expected lost
+mass is at most $|w_a-w_b|/\lambda$ since
+$p_{ab}\le\min(w_a,w_b)$. Let $\lambda\to0$ slowly enough that
+the sum of these bounds tends to zero. Choose a translation with
+at most that loss, and complete the remaining matchings inside each
+bin. For $v=u\circ\sigma_g^{-1}$ the signs agree on retained edges,
+and the rest cost at most four per unit mass. Inverse permutations give the adjoint estimate.
+Within each bin the weights have ratio at most $\exp(\lambda)$.
+
+The estimate telescopes for any fixed word, since it holds uniformly
+on signs. A tested relator is also close to the identity in $2$-norm.
+The expected squared discrepancy between independent random signs and
+their permuted copy is twice the moved weight. This proves the claim.
+\end{proof}
+
+Put $q_0=|\Sigma|$, $r=\sqrt{1-\mu}$, $C_\mu=(1-r)^{-1}$ and
+\[
+                 h_0=\frac{q_0}{16C_\mu^2}.
+\]
+We give the local partition argument in the spirit of Kun and of
+Kun and Thom \cite{Kun,KT}. A small exceptional \emph{fraction} in a
+global spectral inequality would be too costly for very small cuts.
+
+To see the difficulty, suppose a spectral inequality holds up to an
+additive error $\eta$ measured as a fraction of the whole set. It
+says nothing about subsets of measure below $\eta$, and the
+pieces we want can be that small. The remedy is to localize. A fixed
+algebraic identity fails only near points where one of finitely many
+relations fails. Away from a neighborhood of those points it holds
+exactly, for sets of any size. We remove that neighborhood and
+repeatedly split off a smallest set with small boundary. By minimality
+the pieces obtained in this way have no further cuts of small boundary.
+
+\begin{lemma}\label{lem:partition}
+With the permutations and bins of Lemma~\ref{lem:match} and the
+ambient certificate, one can partition each bin into pieces and
+edit the permutations on total weight $o(1)$ to permutations $\tau_g$
+preserving every piece and respecting inverses. Outside pieces of
+total weight $o(1)$, for every piece $Y$ and every $A\subseteq Y$,
+\begin{equation}\label{eq:expansion}
+ \frac1{|Y|}\sum_{g\in\Sigma_+}|\tau_g A\triangle A|
+ \ \ge\ \frac{h_0}{2}\frac{\min(|A|,|Y\setminus A|)}{|Y|}-\xi_i
+ \qquad(\xi_i\to0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Localizing the certificate.}
+For counting arguments give each point the mean weight in its bin.
+This preserves total mass, is invariant under the permutations and
+changes weights by factors between $\exp(-\lambda)$ and $\exp(\lambda)$.
+As in \eqref{eq:approx}, lift the ambient certificate to the free
+group. On permutation matrices the residual annihilates every
+point vector outside a set $B$ of mass $o(1)$. Indeed the finitely
+many pairs of words in common fibers agree off sets of mass $o(1)$,
+by their fixed derivations and invariance of the mean weights.
+Choose integers $K\to\infty$ so slowly that the $K$-neighborhood
+$B'$ still has mass $o(1)$, using the factor $(1+q_0)^K$.
+
+\emph{A set of small boundary can be improved.}
+In each bin take ordinary counting norms, use $P$ for the lazy
+permutation average, $D=1-P$, $E(f)=\ip f{Df}$ and
+$\partial A=\sum_{g\in\Sigma}|\sigma_g A\triangle A|
+=4q_0 E(\ind_A)$. For $A$ disjoint from $B'$ the functions
+$P^j\ind_A$, $0\le j\le K$, are supported off $B$. Hence the
+certificate gives $\norm{Df}^2\ge\mu E(f)$ along this orbit.
+For $u=P^K\ind_A$, \eqref{eq:drop} implies
+\[
+   E(u)\le r^{2K}|A|,\quad
+   \norm{u-\ind_A}\le C_\mu\sqrt{E(\ind_A)},\quad
+   \norm u^2\le |A|.
+\]
+If $\partial A<h_0|A|$, every $U_t=\{u^2>t\}$ with
+$1/4\le t<1/2$ satisfies
+$|U_t\triangle A|\le16\norm{u-\ind_A}^2<|A|/4$.
+Since $0\le u\le1$ pointwise, integration and Cauchy--Schwarz give
+\[
+ \int_0^1 \partial U_t\,dt
+ =\sum_{g\in\Sigma}\norm{(\sigma_g u)^2-u^2}_1
+ \le4q_0\norm u\sqrt{E(u)}\le4q_0 r^K |A|.
+\]
+Choose a level in this interval with
+$\partial U_t\le16q_0 r^K|A|$.
+
+\emph{Cutting into pieces.}
+Make the points of $B'$ singleton pieces. In the remaining set $R'$
+of a bin choose a nonempty $A\subseteq R'$ of minimum size with
+$\partial A<h_0|A|$. If none exists, keep the rest as one piece
+when nonempty. Otherwise remove $Y=R'\cap U_t$ and continue.
+Then $3|A|/4\le|Y|\le5|A|/4$. Every nonempty subset $Z$ of at most
+half of $Y$ has $|Z|<|A|$ and therefore $\partial Z\ge h_0|Z|$.
+The same bound holds in the final piece by the stopping rule.
+These cuts still refer to the original permutations.
+
+\emph{Editing the permutations.}
+Count directed arcs with both formal signs. Arcs between pieces
+either touch $B'$ or cross the chosen level at the earlier separation.
+In a bin $X$ their number is at most
+\[
+       2q_0|B'\cap X|+(64/3)q_0 r^K |X|
+\]
+by the lower bound on $|Y|$. Weighting by bin means gives $o(1)$.
+Keep the internal arrows for each positive permutation and complete
+it inside each piece by matching unused sources and targets. Use
+the inverse completions for inverse letters. The mass of edits is
+$o(1)$ in either weight system. Exclude pieces whose signed outgoing
+count exceeds $\xi_i|Y|$, choosing $\xi_i>0$ tending to zero slowly
+enough that the excluded mass tends to zero. For $Z$ the smaller
+side of a cut in a remaining piece, each changed image costs at most
+two in symmetric difference, so the new signed boundary is at least
+$h_0|Z|-2\xi_i|Y|$. Complementation within $Y$ now preserves the
+boundary, and the positive letters account for half. This proves
+\eqref{eq:expansion}.
+\end{proof}
+
+\subsection{Choosing the piece and reading the bits}
+
+On a nonempty piece $Y$ write $d_Y$ for normalized Hamming distance,
+and let $\tau_{ij}(r)$ denote the permutation for $x_{ij}(r)$, acting
+on functions by inverse substitution. A table $f=(f_x)_{x\in V}$ has
+$f_x:Y\to\B$. Give tables distance $d_\infty(f,f')=\max_x d_Y(f_x,f'_x)$.
+Let $\delta(f)$ be the maximum Hamming error in the identities
+below, over $x,y\in V$, $i\ne j$ and $r\in\{1\}\sqcup S$.
+\begin{equation}\label{eq:table}
+ \begin{aligned}
+ f_0&=0,& f_{x+y}&=f_x+f_y,\\
+ \tau_{ij}(1) f_x&=f_{x+x_j e_i},&
+ \tau_{ij}(r) f_{e_o}&=f_{e_o}\quad(j\ne o).
+ \end{aligned}
+\end{equation}
+For each $s\in S$ define a map on all tables by
+\begin{equation}\label{eq:step}
+ (T_s f)_x=\sum_{i:x_i=1}\big(\tau_{i j(i)}(s)-1\big) f_{e_{j(i)}} .
+\end{equation}
+All sums here are binary. By the triangle inequality and invariance
+under permutations, $\delta$ is $3$-Lipschitz and $T_s$ is
+$2m$-Lipschitz.
+
+The first line of \eqref{eq:table} says that each row is linear. The
+second says that the unit transvections act on a table as they act on
+its labels, and that the label $e_o$ is fixed by the letters
+of $\Pi$. In the example of \S\ref{sec:exactpicture} both tables satisfy
+these identities exactly. The number $\delta(f)$ measures the failure of
+the worst one.
+
+\begin{proposition}\label{prop:piece}
+On a $\UU$-large set of indices one can choose, at each index,
+one nonempty piece $Y$ with \eqref{eq:expansion}, moved fraction $o(1)$ for each
+relator in $F$, and tables $b^v$ for all suffixes of $w$ satisfying
+\[
+ b^v_0=0,\qquad \max_v\delta(b^v)=o(1),\qquad
+ \max_{sv}d_\infty(T_s b^v,b^{sv})=o(1),\qquad
+ d_Y(b^w_{e_o},0)\ge 1/8 .
+\]
+The edge maximum is zero for the empty word.
+\end{proposition}
+\begin{proof}
+\emph{The tables.}
+Use the predetermined signs $(-1)^{b^v_x(a)}=s_{v,x}(a)$.
+The zero label has the empty word. Group the other tests of
+additivity, \eqref{eq:const} and \eqref{eq:adj} into types by fixing
+everything except the suffix, in particular fixing $s$ and $i$ in
+\eqref{eq:adj}. Their number is independent of the word.
+
+\emph{All instances of one test.}
+Fix a type and choose any one instance on each piece $l$ with
+projection $p_l$. For a family of contractions $M_l$ write
+$\mathcal B(M)=\sum_l p_l M_l p_l$. Direct multiplication gives
+\[
+ Q(\mathcal B(M)\mathcal B(D)-\mathcal B(MD))
+     \le \sum_l Q(p_l D_l-D_l p_l).
+\]
+Taking adjoints gives the same bound using $M_l$. Thus the cost
+of multiplying compressed slots is $o(1)$ by \eqref{eq:leak}.
+For a fixed conjugator this also holds. Indeed Lemma~\ref{lem:match}
+still holds with $\tau$ since the edits have weight $o(1)$.
+Every signed sum of the $p_l$ is invariant under $\tau$, so averaging
+the squared commutators with these sums gives the leakage bound.
+In particular the compressed conjugator differs from the original
+by $o(1)$ in $2$-norm.
+
+By grouping identical instances, the squared norm of the compressed
+test difference is bounded by the sum of the original squared errors
+over that type, which is rapid. We can therefore replace all word
+slots by the predetermined signs and all conjugations by the edited
+permutations at cost $o(1)$, uniformly over the choices. The
+permutations preserve each piece, so they preserve the choice of
+instance there. Squared $2$-distance of signs is four times their
+disagreement mass. If $t_l=\tr p_l$ and $a_{lu}$ is the conditional
+failure probability for instance $u$ using the original trace weights,
+we have shown
+\[
+       \sum_l t_l\max_u a_{lu}
+           =\max_{u(\cdot)}\sum_l t_l a_{l,u(l)}=o(1).
+\]
+Omit empty types. The sum of the maxima over types has mean $e=o(1)$.
+
+\emph{The signal and the choice of piece.}
+Cyclicity and \eqref{eq:anti} give $\tr Z_{w,e_o}=o(1)$. Compression
+of a constant choice preserves trace, so \eqref{eq:leak} gives
+negative weight at least $7/16$ eventually. Discard the exceptional
+pieces of Lemma~\ref{lem:partition}, of mass at most $1/16$ eventually.
+The sum of conditional moved fractions over $F$ has mean $a=o(1)$
+by Lemma~\ref{lem:match} and the edit bound, telescoping each
+fixed word with the invariant bin means before returning to trace
+weights. Discard pieces where
+this sum exceeds $16a$, of mass at most $1/16$ even if $a=0$.
+If $b$ is the remaining mass on pieces with conditional negative
+weight at least $1/4$, then
+$7/16\le 1/8+b+(1-1/8-b)/4$, so $b\ge1/8$.
+Choose such a piece with sum of maxima at most $8e$. Conditional
+trace and counting probabilities differ by factors at most
+$\exp(\lambda)\le2$ eventually, giving the signal and all the bit
+tests. Finally, sum the adjacent tests at the coordinates of $x$
+and use at most $m$ additivity tests to get \eqref{eq:step}, with
+at most $2m$ times the worst test error.
+\end{proof}

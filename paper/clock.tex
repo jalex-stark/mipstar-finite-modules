@@ -1,0 +1,181 @@
+\section{One algebra for all programs}\label{sec:clock}
+
+This section replaces the halting problem by a question about finite
+modules. We construct one algebra $R$, independent of the program, and
+a word $w(c)$ that some finite left $R$-module detects exactly when $c$
+halts at zero. The later sections use only this statement,
+Proposition~\ref{prop:clock}, and the presentation of $R$. The time
+analysis in \S\ref{sec:efficient} also uses the form of $w(c)$.
+
+We follow Kharlampovich, Myasnikov and Sapir in encoding machine moves
+by relations \cite{KMS}. The issue here is to separate a word from zero
+\emph{in a finite action}. In particular we must account for reverse
+uses of the machine relations, including predecessors outside the run.
+
+\paragraph{Program codes.}
+For precision use the pairing
+$\langle a,b\rangle=b^2+a$ for $a<b$ and $a^2+a+b$ otherwise.
+It enumerates square shells and has primitive recursive projections
+by bounded search. Codes $0,1,2,3$ represent zero, successor and the
+two projections. For subcodes $f,g$ with $z=\langle f,g\rangle$,
+the codes $4z+4$, $4z+6$ and $4z+5$ represent, respectively, pairing
+the two outputs, composition $f\circ g$ and primitive recursion.
+The recursion on $\langle a,n\rangle$ starts at $f(a)$ and at step
+$i<n$ sends $v$ to $g(\langle a,\langle i,v\rangle\rangle)$.
+The code $4f+7$ searches on input $\langle a,j\rangle$ for the
+first $i\ge j$ with $f(\langle a,i\rangle)=0$, testing in order.
+Any required undefined value leaves the result undefined. We use
+a code also for its partial function.
+
+\paragraph{Two stacks.}
+A configuration is $(x,y,s)$, with two stack words over a finite
+alphabet and a control state in a finite set. The tops are on the
+right. A rule $(x,y,s)\to(x',y',s')$ permits
+$(ux,vy,s)\to(ux',vy',s')$ for every $u,v$. The list of rules is
+finite. Determinism means at most one successor for every configuration.
+A configuration halts if it reaches one with no successor.
+
+\begin{lemma}\label{lem:machine}
+There is one deterministic machine of this kind with computably encoded
+starts $d(c)$ such that $d(c)$ halts if and only if $c(0)\downarrow$.
+\end{lemma}
+\begin{proof}
+Use a fixed universal program on registers holding bit strings.
+Its instructions push a bit, pop (leaving an empty register empty),
+branch on the three possibilities empty, zero and one at the head,
+or halt. To see why these suffice, evaluate with budget $k$, failing
+when the argument is at least $k$. Calls to strict subcodes retain
+the budget. In a recursion at $n>0$ use budget $k-1$ to obtain the
+preceding value at $n-1$, and in a search use $k-1$ to continue at
+$j+1$ after a nonzero result. A failed call propagates failure.
+
+This evaluation is primitive recursive in the budget, code and
+argument. For codes up to the given one, tabulate the results at
+each budget up to $k$, in increasing code order within each budget,
+on arguments less than that budget. Each step involves only primitive
+recursive operations and lookups in the earlier table, which can
+be stored by iterated pairing, with zero for failure and a successor
+for success. The strict subcodes have smaller numbers, and a lookup
+outside the argument range returns failure. Every success is correct
+by induction in this order. Every finite evaluation succeeds at all
+sufficiently large budgets, by induction on its tree of calls.
+
+The universal program reverses the low-bit-first binary code from
+register zero and converts it to unary by doubling and adding the
+next bit. It then searches successive budgets for a successful
+evaluation at zero. Unary counters can be cleared, copied via a spare
+counter and restored by loops of pushes and pops. The initial functions
+are thus available, composition uses copies of the inputs and primitive
+recursion iterates a step on a saved argument, index and accumulator.
+The finitely many subroutines can use fresh scratch registers, cleared
+on return. Branching with all three destinations equal gives an
+unconditional jump. Thus the search is a fixed finite list of
+instructions.
+
+Store all registers, in order from the top of the first stack, with
+each bit tagged by its register and each register terminated by a tagged
+delimiter. The second stack has a bottom symbol. For a nonhalting
+instruction move cells to the second stack up to the first cell with
+the desired tag. Insert a bit there, remove a bit if present, or branch
+on that cell, as prescribed. Retain the next address in the control
+while moving the saved cells back. A delimiter always remains, and
+the second bottom signals the switch to forward motion. An out-of-range
+address is identified with halt. Each move reads two tops and replaces
+them by fixed strings, so taking one rule per defined pair of tops and
+state gives global determinism, even on malformed stacks.
+
+The return restores precisely the cells passed over, in their original
+order. Thus each live instruction takes a positive finite number of
+moves to the next encoding, even for a branch to itself. A halted
+instruction has no move. Determinism and positivity preclude reaching
+a terminal configuration in the simulation of an infinite run. Reversing
+the top-first lists to the stated convention, the varying part of the
+start is just the reversed list of tagged binary digits of the code.
+\end{proof}
+
+For stack words $x,y$ let $\ell(x),r(y)$ denote their copies in two
+disjoint alphabets. Introduce distinct symbols $a,b,B,C,\gamma$ and
+$q_s,h_s$ for the two modes of each state. Put
+\[
+ D(x,y,s)=\ell(x)r(y)Cq_s,\qquad w(c)=B D(d(c)).
+\]
+Impose the laws below over $\B$. The first ranges over rules
+$u\to v$ before prefixing, and the other three over all states $s$.
+\begin{equation}\label{eq:clock}
+ D(u)=abD(v),\qquad Cq_s=Ch_s,\qquad
+ ab h_s=\gamma h_s,\qquad aB h_s=0.
+\end{equation}
+Allow the two stack alphabets to commute with one another. Each of
+$a,b,B$ commutes with all stack letters and with $C,\gamma$. Also
+$a$ commutes with $b,B$. These are all the imposed commutations.
+In particular the order on the $B,b$ track matters.
+
+\begin{proposition}\label{prop:clock}
+The resulting finitely presented algebra $R$ is fixed. The word
+$w(c)$ is computable and is detected by a finite left $R$-module
+exactly when $c(0)\downarrow$.
+\end{proposition}
+\begin{proof}
+On a run $u_0=d(c),u_1,\ldots$, the two stack prefixes can be moved
+out of the first law in \eqref{eq:clock}. Thus $D(u_i)=ab D(u_{i+1})$.
+Write $D(u_i)=Z_i q_{s_i}$ with $Z_i$ ending in $C$. If the run is
+infinite, in any finite module the endomorphisms $a^i$ and $a^{i+p}$
+coincide for some $i\ge0,p>0$. In this image we have
+\[
+ w(c)=Z_i B a^i b^i h_{s_i}
+     =Z_i B a^{i+p}b^i h_{s_i}
+     =Z_i \gamma^i a^p B h_{s_i}=0.
+\]
+The third equality cancels $i$ pairs next to $h_{s_i}$, sliding each
+$\gamma$ left across the counters. We never interchange $B$ and $b$.
+
+Suppose instead that the run reaches a terminal $z$ in $T$ steps.
+Call $u$ admissible at time $t$ if $0\le t\le T$ and $u$ reaches $z$
+in exactly $T-t$ steps. There are finitely many such pairs $(u,t)$,
+since for each rule a specified target determines at most one pair
+of prefixes. For $t\in\N$ and a step $u\to v$, admissibility of $u$ at $t$ is
+equivalent to admissibility of $v$ at $t+1$. This uses determinism and
+the absence of a successor at $z$.
+
+Define a language $\mathcal L$ by the following conditions. Exactly
+one control letter occurs, at the end. Projecting the preceding word
+separately onto the two stacks and the three counter alphabets gives
+\[
+    \ell(x),\quad r(y),\quad a^i,\quad B b^i,\quad C\gamma^j
+    \qquad (i,j\ge0).
+\]
+For final $q_s$ require $j=0$. For either $q_s$ or $h_s$ require
+$(x,y,s)$ admissible at $i+j$. All shuffles satisfying these
+conditions are included. Length is at most $|x|+|y|+2(i+j)+3$, so
+$\mathcal L$ is finite, and it contains $w(c)$.
+
+Membership is invariant under each nonzero law in any two-sided
+context. The commutations preserve all projections. For the other
+laws the control must be final, so a nonempty right context rejects
+both sides. In a shift, the left context supplies the stack prefixes,
+the $B$ marker and equal counts of $a,b$ before the insertion of
+$ab$. The admissibility equivalence applies. Entering check mode next
+to $C$ forces $j=0$ in either direction. Exchanging $ab$ for $\gamma$
+at $h_s$ requires that the preceding tracks already have both markers,
+and preserves equality of the two counts and the time $i+j$.
+Finally a terminal $aB h_s$ has a positive $a$ count and cannot
+have a legal $B b^i$ track with the same count. Hence no context
+containing the killed word is accepted.
+
+Take the residuals $P_v=\{u:uv\in\mathcal L\}$ and the empty set
+as pointed set. Nonempty residuals come from suffixes of accepted
+words. A letter $s$ acts by $P\mapsto\{u:us\in P\}$, taking $P_v$
+to $P_{sv}$ and fixing the empty set. Context invariance gives all
+laws, and $w(c)$ takes $P_\emptyset$ to a set containing the empty
+word. Apply Lemma~\ref{lem:linear} and Lemma~\ref{lem:machine}.
+\end{proof}
+
+\paragraph{A one-step clock.}
+For the sole rule $(x,y,s)\to(x,y,t)$ with single stack letters $x,y$,
+the initial word becomes $\ell(x)r(y)C B ab h_t$ and then
+$\ell(x)r(y)C\gamma B h_t$. Both terminal forms have time one.
+In the first, $(i,j)=(1,0)$, and in the second, $(i,j)=(0,1)$.
+Replacing the destination by the source gives a loop. In a finite
+image with $a^2=a^5$, for example, two steps allow the substitution
+$a^2 b^2\mapsto a^5 b^2$. Two cancellations expose $a^3 B h_s$ and
+kill the initial word.

@@ -3,6 +3,10 @@
 A Lean 4 proof that MIP\* = RE for two provers and one round, by a route that uses no
 game compression, introspection, low-degree tests or PCPs.
 
+The argument is explained in the paper
+[*A halting reduction for nonlocal games via finite modules*](paper/main.pdf). Its Appendix A
+matches each result with the Lean declarations.
+
 [`Statements.lean`](Statements.lean) contains the main theorems, written out.
 
 | Theorem | Content |
@@ -45,6 +49,7 @@ To trust the theorems you need to agree with their statements. These definitions
 * `Support/`: the clock algebra, the comparison games, and the recovery of a module from
   approximate solutions.
 * `Internality/`: the theorem of Alekseev, Liu and Thom on internality of relative commutants, for matrices.
+* `paper/`: the paper and its LaTeX source.
 * `LeanMipstar/`: games, quantum information, the anchored parallel repetition theorem of
   Bavarian, Vidick and Yuen, polynomial-time machines and the enumeration of strategies. These are the
   parts needed here of a larger project which also contains a proof of MIP\* = RE by compression.

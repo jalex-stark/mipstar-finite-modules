@@ -1,0 +1,176 @@
+\section{A uniform gap and its amplification}\label{sec:amplification}
+
+We now combine the previous sections. If no single inverse power of the
+scale separated the nonhalting inputs from value one, a sequence of
+strategies with rapid loss would give a finite module detecting the
+word of a nonhalting program. Repetition then amplifies the resulting
+gap to a constant.
+
+\begin{lemma}\label{lem:gap}
+For the choice of $F$ in Proposition~\ref{prop:finite}, there is
+a single $j\in\N$ such that for every $c$,
+\[
+ c(0)\uparrow\ \Longrightarrow\
+ \omega^*(G^0_c)\le 1-\frac1{K(c)},\qquad
+ K(c)=(j+2+b(c))^{j+1}.
+\]
+\end{lemma}
+\begin{proof}
+Otherwise for every $i$ take a nonhalting $c_i$ whose supremum
+exceeds $1-k_i^{-(i+1)}$, where $k_i=i+2+b(c_i)$. Choose a finite
+strategy above that threshold. The losses are rapid, since for
+any fixed $d$ and $i\ge d$ the loss times $k_i^d$ is at most
+$1/k_i$. The $i+2$ term ensures divergence even for repeated inputs.
+Proposition~\ref{prop:compiler} gives rapidly accurate solutions.
+Pass to a free ultrafilter extending the cofinite filter. All the
+rapid bounds persist, so Proposition~\ref{prop:finite} gives a
+detecting module for at least one $w(c_i)$. By
+Proposition~\ref{prop:clock} this contradicts $c_i(0)\uparrow$.
+\end{proof}
+
+For a game $G$ write $G_\alpha$ for its anchoring. Independently
+replace each player's question by a fresh symbol $\bot$ with
+probability $\alpha$, leaving the answer sets unchanged. Accept if
+either question is $\bot$, and otherwise use $G$. Let $G^n$ ask
+$n$ independent pairs, receiving tuples of answers and requiring
+every coordinate to win. The players may measure jointly across
+coordinates. In the general statement below we take the value of an
+empty strategy set to be zero and use $\log_2 0=0$ in the entropy
+bound.
+
+\begin{theorem}[Bavarian, Vidick and Yuen {\cite[Theorem 6.1]{BVY}}]\label{thm:bvy}
+There is a universal $0<c_*<1/(16\log_2\mathrm e)$ such that for
+every finite game $G$ of positive total weight with answer sets
+$A,B$, every $0<\alpha\le1$, every $\eps>0$ with
+$\omega^*(G_\alpha)<1-\eps$, and every $n\in\N$,
+\begin{equation}\label{eq:bvy}
+ \omega^*((G_\alpha)^n)
+ \le \frac4\eps\exp\left(-\frac{c_*\alpha^{48}\eps^{17} n}{s}\right),
+       \qquad s=\max\{\log_2|A\times B|,1\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Sketch of the anchored repetition theorem]
+This is the value consequence of \cite[Theorem 6.1, (82)]{BVY}
+used in their proof of Theorem 1.3. The argument is also formalized
+in Lean (Appendix~\ref{app:correspondence}). Suppose a repeated
+strategy has success $p$ exceeding the right side. Write $W_C$ for
+the event of winning all coordinates of $C\subseteq\{1,\ldots,n\}$. The hypothesis implies
+$\eps<1$. The case $n=0$ is immediate, and a strategy at $n>0$
+requires nonempty answer sets, so $\alpha=1$ is immediate as well.
+
+For $L_0=\log_2(4/(\eps p))$ the choice of $c_*$ below ensures
+$n\ge16L_0/\eps$. Take a set $C$ of at most $8L_0/\eps$ coordinates
+such that conditioned on $W_C$ a random remaining coordinate wins
+with probability at least $1-\eps/2$. Indeed while this fails add
+a coordinate of conditional success below $1-\eps/2$. Each addition
+reduces $\Prob(W_C)$ by a factor at most $1-\eps/2$, and the
+probability stays at least $p$.
+
+The difficult step is the simulation of this conditional law with
+a fresh question pair. Its information cost is controlled by
+\[
+    \Delta_C=
+    \frac{\log_2(1/\Prob(W_C))+|C|\log_2|A\times B|}{n-|C|}.
+\]
+Here is the device of \cite[\S4]{BVY}. In each coordinate outside
+$C$ and the target $i$, toss a fair coin to choose a side. If it is
+Alice, with anchored question law $\pi$ and $\zeta=\alpha/2$, draw
+$a$ from $(\pi_X-\zeta\delta_\bot)/(1-\zeta)$, where $\pi_X$ is
+Alice's marginal and $\delta_\bot$ is point mass at the anchor.
+Give her $a$ with probability $1-\zeta$ and $\bot$ otherwise.
+Independently draw Bob's question from $\pi(\cdot\mid a)$. This
+gives $\pi$, since $\pi(\cdot\mid\bot)$ is Bob's marginal. The
+other coin outcome reverses the roles. Given the coins, preliminary
+draws and questions on $C$, the two lists of other questions are
+conditionally independent.
+
+Adjoin the answers on $C$ to these data to obtain $r$. For target
+questions $x,y$, average the repeated measurement effects for the
+specified answers on $C$ over the independent lists, obtaining
+$P_{r,x},Q_{r,y}$. The normalized vector proportional to
+$(\sqrt{P_{r,x}}\otimes\sqrt{Q_{r,y}})\psi$ encodes the conditioning.
+Write $\Phi_{r,x,y}$ for it, using zero for a vanishing vector.
+The anchor supplies the reference $\Phi_{r,\bot,\bot}$.
+
+Holenstein's conditioning estimates \cite[Lemma 4.1 and Corollary 4.3]{Hol}
+control the change in classical marginals. The local unitary argument
+of \cite[\S5]{BVY} uses the quantum Raz lemma and Pinsker's inequality
+to control the change of the opposite player's reduced state when
+one question is changed. The Fuchs--van de Graaf inequalities and
+Uhlmann's theorem compare purifications via the anchor, yielding unitaries
+depending on the data, the coordinate and each player's own question.
+For uniform $i$ outside $C$, $r$ drawn conditionally on $W_C$,
+and independent $(x,y)\sim\pi$, the estimate is
+\[
+ \E\norm{(U_{r,x}\otimes V_{r,y})\Phi_{r,\bot,\bot}-\Phi_{r,x,y}}
+          =O(\Delta_C^{1/16}/\alpha^3).
+\]
+Measure the transformed reference vector with the averaged effects
+refined by the target answers, conjugating each refinement of
+$P_{r,x}$ by its inverse square root on its support, and likewise
+for $Q_{r,y}$. These effects sum to the support projections. The
+main lemma \cite[Lemma 6.2]{BVY} also accounts for the change of
+law caused by conditioning. The resulting joint subprobability measure on questions,
+data and answers differs from the conditional one in mean half-$\ell^1$
+distance by at most $\beta\Delta_C^{1/16}/\alpha^3$ for a universal
+$\beta\ge1$. Assigning missing mass to a fixed answer and replacing
+any zero reference vector by a unit vector can only increase the
+winning contribution.
+
+With $c_*=\log(2)/(18(4\beta)^{16})$, using the natural logarithm
+here, the assumed $p$ gives
+\[
+ 18sL_0\le (\eps\alpha^3/(4\beta))^{16}\eps n,\qquad
+ \Delta_C\le18sL_0/(\eps n).
+\]
+Thus twice the error is at most $\eps/2$. Averaging gives some
+coordinate and data with winning probability at least $1-\eps$,
+a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:amplify}
+There is one positive integer $L$ with the following property. For
+any natural-weight game $G$ of positive total weight with eight
+answers per side and any positive integer $K$, a natural-weight
+code for $(G_{1/2})^{L K^{18}}$ is computable from $G,K$.
+It preserves a perfect finite strategy and has value at most $1/2$
+if $\omega^*(G)\le1-1/K$.
+\end{proposition}
+\begin{proof}
+Restriction to ordinary questions and extension by fixed answers
+on anchors give
+\[
+   \omega^*(G_\alpha)=1-(1-\alpha)^2(1-\omega^*(G)).
+\]
+If the gap is at least $1/K$, anchoring at $1/2$ gives a gap of
+at least $1/(4K)$. Use $\eps=1/(8K)$ to get the strict inequality
+of Theorem~\ref{thm:bvy}. Here $s=6$. Fix
+$L>64\cdot2^{48}8^{17}s/c_*$, so for $n=LK^{18}$ the magnitude of
+the exponent in \eqref{eq:bvy} is at least $64K$ and the prefactor
+is $32K$. The bound follows from $\exp(x)\ge1+x$.
+
+Give the anchor digit zero and each ordinary question $i$ digit
+$i+1$. For an anchored pair sum the original weights over all
+questions in the positions of zeros, holding the other questions
+fixed. This is exactly four times its unnormalized weight under
+anchoring at $1/2$. Encode tuples as integers in the corresponding
+alphabet sizes, coordinate zero least significant. Multiply the
+weights across the $n$ digits and print all quadruples winning in
+every coordinate. The common factor $4^n$ disappears in normalization.
+These bounded sums, products and enumerations are primitive recursive
+in the game code and $n$. The digit bijections transport strategies
+in both directions. On a perfect input extend the given strategy
+at the anchors and take its $n$-fold tensor power. It wins perfectly
+in finite dimension.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $j,L$ once and use Proposition~\ref{prop:amplify} on $G^0_c$
+with $K=K(c)$ from Lemma~\ref{lem:gap}. Call the resulting game
+$G_c$. All operations are computable by Proposition~\ref{prop:compiler}
+and \eqref{eq:scale}. On a halting input the finite strategy there
+survives amplification. On each nonhalting input the lemma and
+proposition give $\omega^*(G_c)\le1/2$. This proves both conclusions
+for the same map.
+\end{proof}

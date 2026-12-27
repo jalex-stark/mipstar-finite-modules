@@ -1,0 +1,267 @@
+\section{An efficient verifier}\label{sec:efficient}
+
+The game of \S\ref{sec:amplification} can be too large for a
+polynomial-time verifier. The recursion for $M_{sv}$ in
+\S\ref{sec:shears} makes the auxiliary words exponentially long in
+$|v|$. Their length enters the scale, so the gap we can guarantee may
+be exponentially small and the number of repetitions exponentially
+large. We make two changes. Shorter words, obtained by multiplying
+neighbouring factors in rounds, make the scale polynomial. The
+verifier then samples a question pair of the repeated game directly,
+without writing its table. The construction in this section is the
+one formalized in Lean.
+
+\paragraph{The model.}
+A \emph{verifier} consists of three polynomial-time functions and a
+program. On input $p\in\{0,1\}^*$ the first two give, in unary, a
+number of coins and a time limit. The third maps $p$ and the string of
+coins to a pair of questions, each as long as the string of coins. The
+program is a fixed list of the register instructions used in the proof
+of Lemma~\ref{lem:machine}. It receives $p$, the two questions and the
+two answers in separate registers, and must halt within the time limit
+whatever these strings are. It accepts or rejects. The game on $p$ has
+fair coins, and its answers are the strings no longer than the time
+limit. This is a one-round, two-prover case of
+\cite[Definition 5.29]{JNVWY}.
+
+\begin{proposition}\label{prop:language}
+For every recursively enumerable $X\subseteq\{0,1\}^*$ there is a
+verifier whose game on $p$ has a perfect finite-dimensional strategy if
+$p\in X$, and quantum value at most $1/2$ if $p\notin X$.
+\end{proposition}
+
+The proof takes up the next four subsections. Put $n=|p|+1$. Constants,
+including those implied by $O$, depend on $X$ but not on $p$.
+
+\subsection{The word of an input}
+
+Fix a program with the register instructions of
+Lemma~\ref{lem:machine} which halts, started with $p$ in one register
+and all others empty, exactly when $p\in X$. The proof of that lemma
+shows that these instructions compute every partial recursive function,
+so such a program exists. The same proof converts it to a deterministic
+two-stack machine. The start for $p$ consists of the bits of $p$, each
+tagged by its register, between two fixed strings.
+
+The proof of Proposition~\ref{prop:clock} applies to every deterministic
+machine of this kind. We obtain a finitely presented algebra $R$, fixed
+with $X$, and a word $w(p)$ detected by a finite left $R$-module exactly
+when $p\in X$. It has length $|p|+O(1)$, and is written in polynomial
+time by copying the bits of $p$ in reverse order between fixed strings.
+The verifier never runs the program for $X$.
+
+For this $R$ fix the rank, the field, the auxiliary group and the
+finite list $F$ of Proposition~\ref{prop:finite}.
+
+\subsection{Short words}
+
+The recursion for $M_{sv}$ in \S\ref{sec:shears} is slow because it
+adds one letter at a time and copies $M_v$ four times at each step. We
+replace $M_v$. It would not do to introduce a new \emph{name} for the
+result of a long product, since Lemma~\ref{lem:simultaneous} commutes
+these words through projections one letter at a time. We need short
+words in the original auxiliary alphabet.
+
+Consider the three middle coordinates $\alpha,\beta,\zeta$. For each
+ordered pair $i\ne j$ of them and each monomial $v$ we want a word
+$P_{ij}(v)$ that evaluates to $x_{ij}(\phi(v))$ in every matrix
+interpretation of Lemma~\ref{lem:spell}. For $v=\emptyset$ the names
+\[
+ P_{\alpha\beta}(\emptyset)=B_0(1),\qquad
+ P_{\beta\zeta}(\emptyset)=C_0(1),\qquad
+ P_{\zeta\alpha}(\emptyset)=D_1(1)
+\]
+go around a directed triangle, and brackets of two consecutive ones
+give the other three pairs. For a single letter $s$ start from
+$P_{\zeta\alpha}(s)=D_s(1)$ and put, with $T_0=[B_0(1),C_0(1)]_2$,
+\begin{align*}
+ P_{\zeta\beta}(s)&=[D_s(1),B_0(1)]_2,&
+ P_{\beta\alpha}(s)&=[C_0(1),D_s(1)]_2,\\
+ P_{\alpha\beta}(s)&=[T_0,P_{\zeta\beta}(s)]_2,&
+ P_{\beta\zeta}(s)&=[P_{\beta\alpha}(s),T_0]_2,\\
+ P_{\alpha\zeta}(s)&=[P_{\alpha\beta}(s),C_0(1)]_2.
+\end{align*}
+Each of these words has at most $34$ letters. Two families of words for
+$u$ and $v$ give one for the product by
+\begin{equation}\label{eq:join}
+ P_{ij}(uv)=[P_{ik}(u),P_{kj}(v)]_2,
+ \qquad k\text{ the remaining coordinate}.
+\end{equation}
+Both inputs of the bracket evaluate to involutions, so \eqref{eq:stein}
+gives $x_{ij}(\phi(u)\phi(v))$, with the factors in this order.
+
+For $v=s_1\cdots s_l$ start with the list of families for
+$s_1,\ldots,s_l$. In each round join neighbouring families in pairs by
+\eqref{eq:join}, leaving the first one alone if their number is odd. The
+order of the product is preserved. After $h=\lceil\log_2 l\rceil$
+rounds one family is left, which we take as $P_{ij}(v)$. A round
+multiplies the maximal length by at most four. Since
+$2^h\le2(|v|+1)$ we get
+\begin{equation}\label{eq:short}
+ |P_{ij}(v)|\le34\cdot4^{h}\le136(|v|+1)^2 .
+\end{equation}
+The rounds print these words in polynomial time.
+
+Substitute $P_{\zeta\alpha}(v)$ for $M_v$ in the words $F_i(v)$ that
+form $Z_{v,x}$, and write $\widehat Z_{v,x}$ for the new sign words.
+They have $O((|v|+1)^2)$ letters. Keep the normalization words of
+\eqref{eq:normal} unchanged. We still have the literal empty word at
+$x=0$. In every matrix interpretation $\widehat Z_{v,x}$ and $Z_{v,x}$
+have the same value. The tests of \S\ref{sec:shears} see only
+values, so the solution of Proposition~\ref{prop:exact} also solves the
+modified system. We require no identity between the two spellings in
+the auxiliary group or in a near solution.
+
+\subsection{An inverse polynomial gap}
+
+Take the equations of \S\ref{sec:shears} with the new signs, and let
+$\widehat G_p$ be their table from \S\ref{sec:games}. Its list of
+forbidden quadruples is $\mathcal D$ and its side is $M$.
+
+\paragraph{Sizes.}
+The number $t$ of equations is $O(n)$, because the label space and all
+lists of generators are fixed. The sum $W$ of their expanded lengths is
+$O(n^3)$. There are $t+W$ steps, each with a pattern from a fixed
+finite list, so $\mathcal D$ has $O(t+W)$ entries. The address of a
+question combines a bounded number of integers, such as the numbers of
+the equation and the step, by a bounded number of pairings. Each
+integer is bounded by a polynomial in $n$, and
+$\ip ab<(\max(a,b)+1)^2$. Hence all addresses are bounded by a
+polynomial in $n$, and so is
+\[
+     M=1+\sum_{(x,y,a,b)\in\mathcal D}(x+y).
+\]
+The list $\mathcal D$ is written in polynomial time. The scale
+\eqref{eq:scale} for the new words,
+\[
+ \widehat b(p)=(|w(p)|+1)N+(|w(p)|+1)+M+(W+1)+t
+ \qquad(N=|V|),
+\]
+is bounded by a polynomial in $n$ as well.
+
+\paragraph{The gap.}
+There is a fixed $j\in\N$ such that for every $p$,
+\begin{equation}\label{eq:newgap}
+ p\notin X\ \Longrightarrow\ \omega^*(\widehat G_p)\le1-\frac1{K(p)},
+ \qquad K(p)=(j+2+\widehat b(p))^{j+1}.
+\end{equation}
+The proof is that of Lemma~\ref{lem:gap}. If no $j$ works there are
+inputs $p_i\notin X$ and strategies of rapid loss on the scale
+$k_i=i+2+\widehat b(p_i)$. The proof of Proposition~\ref{prop:compiler}
+gives rapidly accurate solutions of the modified equations, since
+Lemmas~\ref{lem:cut} and~\ref{lem:table} apply to arbitrary signed
+equations. It remains to see that
+\S\S\ref{sec:transfer}--\ref{sec:recovery} apply to the new sign words.
+They use only the following facts about the words $Z_{v,x}$.
+\begin{itemize}
+\item They are words in the auxiliary generators, empty for $x=0$, and
+their number and lengths are at most $k_i$. This is what
+Lemma~\ref{lem:simultaneous} needs.
+\item They satisfy the tested equations
+\eqref{eq:add}--\eqref{eq:anti}, with at most $|w|+1$ instances of each
+fixed type. This is what Proposition~\ref{prop:piece} needs.
+\end{itemize}
+Lemma~\ref{lem:match} uses the normalization words, which are
+unchanged. In Lean the corresponding theorem
+\texttt{transfer\_direct} is stated for an arbitrary choice of sign
+words with these properties. Now Proposition~\ref{prop:finite} gives
+a module detecting some $w(p_i)$, which contradicts $p_i\notin X$.
+
+If $p\in X$, Lemmas~\ref{lem:four} and~\ref{lem:table} give a perfect
+finite-dimensional strategy for $\widehat G_p$, as before.
+
+\subsection{Sampling and checking}
+
+\paragraph{A power of two.}
+Fair coins sample uniformly from a set whose size is a power of two. Compute in polynomial time a power of two $\widehat N=\widehat N(p)$, bounded by
+a polynomial in $n$, with $\widehat N\ge K(p)$. In particular $\widehat N\ge M$. Enlarge the
+table of $\widehat G_p$ to side $\widehat N$, accepting everything outside the
+old range. In the format of \S\ref{sec:games} this is done by adding to
+$\mathcal D$ one quadruple with the first address $\widehat N-M$ and answers
+that do not exist. The new game $\widehat G_p'$ has the following
+properties.
+\begin{itemize}
+\item A perfect strategy for $\widehat G_p$, extended arbitrarily to the
+new questions, is perfect for $\widehat G_p'$.
+\item Let a strategy for $\widehat G_p'$ have loss $\ell$. The sum of
+its losses over all question pairs is $\widehat N^2\ell$. The old pairs contribute
+at least $1/K(p)$ to it when $p\notin X$, by
+\eqref{eq:newgap}. So $\ell\ge1/(\widehat N^2K(p))\ge1/\widehat N^3$.
+\end{itemize}
+Therefore $\omega^*(\widehat G_p')\le1-1/\widehat N^3$ for $p\notin X$.
+
+\paragraph{The repeated game.}
+With $L$ from Proposition~\ref{prop:amplify} let $r=L(\widehat N^3)^{18}$. The
+verifier plays $((\widehat G_p')_{1/2})^r$. This number of coordinates is
+polynomial in $n$ and computed by fixed powers.
+
+For each side and each coordinate, draw $1+\log_2\widehat N$ fair coins. The
+first is a flag. If it is one, the remaining bits are the address of an
+ordinary question. If it is zero, the question is the anchor, and the
+remaining bits are replaced by zeros. The question to a player is the
+concatenation of the $r$ fields, padded by zeros to the prescribed
+length. The two players use disjoint sets of coins. This gives exactly
+the question distribution of the repeated game.
+
+An answer consists of $r$ blocks of three bits. The decision program
+writes $\mathcal D$, which takes polynomial time, and scans it once for
+each coordinate. It accepts a coordinate if one of the two flags is
+zero or the quadruple of addresses and answers is not in $\mathcal D$, and
+it accepts if all coordinates are accepted. Only a prefix of prescribed
+length of each question and answer is read. Any answer string is thus
+read as some tuple of $r$ answers, and every tuple occurs. The
+program never lists the question or answer tuples of the repeated game.
+
+\begin{proof}[Proof of Proposition~\ref{prop:language}]
+The functions above are computed in polynomial time, and the program
+halts within a polynomial bound on all strings. Reading question fields
+and answer blocks translates strategies between the game of the verifier
+and $((\widehat G_p')_{1/2})^r$ in both directions, without changing the
+winning probability. Hence perfect strategies carry over and the
+quantum values agree. The conclusion is Proposition~\ref{prop:amplify}
+with $K=\widehat N^3$.
+\end{proof}
+
+\subsection{From languages to the theorems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:efficient}]
+Apply Proposition~\ref{prop:language} to the set of all binary strings
+representing a code $c$ with $c(0)\downarrow$. This set is recursively
+enumerable, since one can run $c$ on zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+Proposition~\ref{prop:language} gives one direction. For the other,
+suppose given a verifier for $X$. On each input its game is finite and
+computable, and its value exceeds $1/2$ exactly when the input belongs
+to $X$. Enumerating finite-dimensional strategies with entries in a
+countable dense set, and computing their winning probabilities to
+increasing precision, detects a value above $1/2$. So $X$ is
+recursively enumerable.
+\end{proof}
+
+\paragraph{Several provers and rounds.}
+Theorem~\ref{thm:class} gives $\RE\subseteq\MIP$. For the usual
+thresholds $2/3$ and $1/3$ we may double $L$, which gives the upper bound
+$32\widehat N^3\exp(-128\widehat N^3)\le1/4$ on nonmembers. For the class equality we also need
+that a verifier with several provers and rounds defines a recursively
+enumerable language. The enumeration argument still works. This
+remark is not part of the Lean proof. A classical polynomial-time verifier has a
+finite tree of transcripts and coin tosses on each fixed input.
+The provers share an initial finite-dimensional quantum state and
+act locally according to their own classical histories. Purify the
+initial state and each local operation, retaining the environment
+and reading the classical answer in a designated basis. Indeed
+Kraus operators $D_{a,j}$ with $\sum_{a,j}D_{a,j}^*D_{a,j}=1$
+give the isometry $\xi\mapsto\sum_{a,j}D_{a,j}\xi\otimes e_{a,j}$.
+For every choice of finite dimensions normalize nonzero vectors
+over $\Q+\mathrm i\Q$ to enumerate states, and at each local history
+use isometries $B(B^*B)^{-1/2}$ for
+full-column-rank complex rational matrices $B$. These choices are
+dense by continuity at unit vectors and isometries. Acceptance is continuous in the finitely many
+entries, by the finite tree formula. Each enumerated probability
+is computable, since the matrices have algebraic entries. Dovetail the approximations and halt when a lower bound
+exceeds a fixed rational strictly between soundness and completeness.
+This recognizes the language, even if completeness is only a
+supremum. Thus one recovers $\MIP=\RE$
+\cite[Corollary 12.9]{JNVWY}.
